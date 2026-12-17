@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>if(new URLSearchParams(location.search).get("v")==="2.0")location.replace("/experiment/?v=2.0");</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="life-path-version" content="2.7.25">
+<meta name="life-path-version" content="2.7.26">
 <meta name="theme-color" content="#ffffff">
 <meta name="description" content="Calculează-ți numărul Life Path din data nașterii. Descoperă traseul numeric, Master Numbers 11, 22, 33 și cât de comună este data ta în 6.532.338 de nașteri din România (INS, 1995–2025).">
 <meta property="og:title" content="Calculează-ți propriul Life Path">
@@ -333,6 +333,11 @@ body,.card,.topbar,.field select,.date-button,.day-menu,.calendar-days button,.b
 #masterPanel .achievement-frequency{font-size:18px;font-weight:750;color:var(--ink)}
 #masterPanel .achievement-count{font-size:11px;color:var(--muted)}
 #masterPanel .master-of-masters{border:1px solid var(--stroke);background:var(--panel)}
+
+/* Keep information controls circular, even inside ranking buttons and flex/grid rows. */
+button.context-info{box-sizing:border-box;min-width:0;min-height:0;max-width:none;max-height:none;aspect-ratio:1/1;flex:none;padding:0;line-height:1;text-align:center;border-radius:50%;display:inline-grid;place-items:center}
+#frequencyCard #bars .barrow>button.context-info{min-height:0;min-width:0;height:17px;width:17px}
+@media(max-width:450px){#frequencyCard #bars .barrow>button.context-info{height:15px;width:15px}}
 </style>
 </head>
 <body>
