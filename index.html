@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>if(new URLSearchParams(location.search).get("v")==="2.0")location.replace("/experiment/?v=2.0");</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="life-path-version" content="2.7.17">
+<meta name="life-path-version" content="2.7.18">
 <meta name="theme-color" content="#ffffff">
 <meta name="description" content="Calculează-ți numărul Life Path din data nașterii. Descoperă traseul numeric, Master Numbers 11, 22, 33 și cât de comună este data ta în 6.532.338 de nașteri din România (INS, 1995–2025).">
 <meta property="og:title" content="Calculează-ți propriul Life Path">
@@ -295,6 +295,17 @@ body,.card,.topbar,.field select,.date-button,.day-menu,.calendar-days button,.b
 .calculator:has(.result.show){max-width:915px}.calculator{transition:max-width 650ms cubic-bezier(.2,.7,.2,1),background-color 360ms ease,border-color 360ms ease}
 :root[data-motion="reduced"]{scroll-behavior:auto}
 :root[data-motion="reduced"] *, :root[data-motion="reduced"] *::before,:root[data-motion="reduced"] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+
+/* Compact achievement cards: computation visible, frequency in the former tier label. */
+#masterPanel .master-chip.achievement-card{grid-template-columns:31px minmax(0,1fr);gap:8px;padding:8px 27px 8px 8px;align-items:center}
+#masterPanel .achievement-emblem{width:31px;height:37px}
+#masterPanel .achievement-emblem strong{font-size:13.5px;transform:translateY(2px)}
+#masterPanel .crest-colors{bottom:4.5px;left:11px;right:11px;height:1.5px;gap:.5px}
+#masterPanel .achievement-copy{gap:2px}
+#masterPanel .achievement-formula{font-size:11px;line-height:1.45;color:var(--ink);font-weight:550;white-space:normal;overflow-wrap:anywhere;letter-spacing:normal}
+#masterPanel .achievement-formula .date-day,#masterPanel .achievement-formula .tip-combined{color:var(--date-day)}
+#masterPanel .achievement-formula .date-month{color:var(--date-month)}
+#masterPanel .achievement-formula .date-year{color:var(--date-year)}
 </style>
 </head>
 <body>
@@ -613,6 +624,21 @@ function achievementExplain(x,label){
  default:return d(x.d)+' + '+m(x.m)+' + '+y(x.y)+' = '+trace(x.whole)+'.';
  }
 }
+function achievementFormula(x,label){
+ const d=v=>tipPart('day',v),m=v=>tipPart('month',v),y=v=>tipPart('year',v),dm=v=>tipPart('dm',v),tr=r=>r.trace.join(' → ');
+ switch(label){
+ case 'Ziua':return d(tr(reduce(x.d)));
+ case 'Luna':return m(tr(reduce(x.m)));
+ case 'Anul':return y(digitExpression(x.y)+' = '+tr(x.yr));
+ case 'Ziua + luna':return d(x.d)+' + '+m(x.m)+' = '+dm(tr(x.dm));
+ case 'Ziua + anul':return d(x.d)+' + '+y(x.yr.final)+' = '+tr(reduce(x.d+x.yr.final));
+ case 'Luna + anul':return m(x.m)+' + '+y(x.yr.final)+' = '+tr(reduce(x.m+x.yr.final));
+ case 'Life Path · metoda directă':return d(digitExpression(x.d,2))+' + '+m(digitExpression(x.m,2))+' + '+y(digitExpression(x.y))+' = '+tr(x.direct);
+ case 'Metoda grupată (alternativă)':return d(x.d)+' + '+m(x.m)+' → '+dm(x.pA)+'; '+y(digitExpression(x.y)+' → '+x.pB)+'. '+dm(x.pA)+' + '+y(x.pB)+' = '+tr(x.grouped);
+ case 'Metoda separată (alternativă)':return d(x.d+' → '+x.components[0])+', '+m(x.m+' → '+x.components[1])+', '+y(digitExpression(x.y)+' → '+x.components[2])+'. '+d(x.components[0])+' + '+m(x.components[1])+' + '+y(x.components[2])+' = '+tr(x.byComp);
+ default:return d(x.d)+' + '+m(x.m)+' + '+y(x.y)+' = '+tr(x.whole);
+ }
+}
 function achievementRarity(n){return n===0?'Neobservat':n/totalBirths<.001?'Mitic':n/totalBirths<.01?'Legendar':n/totalBirths<.05?'Epic':'Rar'}
 function renderAchievements(x){
  const panel=$('masterPanel'),hits=masterPairMatches(x),ordered=orderedBadges(x),crown=masterOfMasters(x),crownCount=masterOfMastersByNumber.get(x.direct.final)||0;
@@ -620,8 +646,12 @@ function renderAchievements(x){
  if(!ordered.length&&!hits.length){panel.innerHTML='';return}
  panel.innerHTML='<div class="achievement-header"><div class="smalltitle">Master Numbers descoperite în data ta</div><span class="achievement-counter">'+(ordered.length+(crown?1:0))+' insigne</span></div><div class="master-list achievement-grid">'+(crown?'<div class="master-of-masters"><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M40 3 48 13 61 10 65 23 77 30 72 43 75 56 62 61 55 74 40 70 25 74 18 61 5 56 8 43 3 30 15 23 19 10 32 13Z"/><circle cx="40" cy="40" r="25"/><path d="m21 31 11 8 8-16 8 16 11-8-5 24H26Z"/></svg><div><span>RAR · 5/5 INSIGNE-CHEIE</span><strong>Master of Masters</strong><em>Odată cu puterea vine și responsabilitatea.</em><small>'+pathLabel(x.direct.final)+' · '+nf(crownCount)+' nașteri · '+(crownCount?rarePercent(crownCount,totalBirths):'Neobservat în 1995–2025')+'</small></div></div>':'')+ordered.map(([label,n],i)=>{
  const count=achievementCount(label,n),rank=badgeRank(x,label,n);
- return '<div class="master-chip achievement-card '+rank.className+(count===0?' unobserved':'')+'" data-achievement-index="'+i+'" style="--badge-delay:'+Math.min(i*55,330)+'ms">'+badgeCrest(label,n,rank,i)+'<div class="achievement-copy"><span class="achievement-title">'+achievementShort[label]+'</span><span class="achievement-tier">'+rank.label+'</span><span class="achievement-frequency">'+(count?rarePercent(count,totalBirths):'Neobservat')+'</span><span class="achievement-count">'+nf(count)+' nașteri</span></div></div>'
+ return '<div class="master-chip achievement-card '+rank.className+(count===0?' unobserved':'')+'" data-achievement-index="'+i+'" style="--badge-delay:'+Math.min(i*55,330)+'ms">'+badgeCrest(label,n,rank,i)+'<div class="achievement-copy"><span class="achievement-title">'+achievementShort[label]+'</span><span class="achievement-tier">'+(count?rarePercent(count,totalBirths):'0% · Neobservat')+'</span><span class="achievement-formula"></span></div></div>'
  }).join('')+'</div>';
+ for(const el of panel.querySelectorAll('.achievement-card')){
+  const [label]=ordered[+el.dataset.achievementIndex];
+  appendColoredHelp(el.querySelector('.achievement-formula'),achievementFormula(x,label));
+ }
  const three=ordered.filter(([label])=>['Life Path · metoda directă','Metoda grupată (alternativă)','Metoda separată (alternativă)'].includes(label));
  const sameThree=three.length===3&&three.every(([,n])=>n===three[0][1]);
  if(sameThree){const n=three[0][1],joint=achievementJoint(three);panel.innerHTML+='<div class="achievement-joint achievement-triple"><div><strong>'+n+' prin toate cele trei metode</strong><span>Metoda directă, grupată și separată</span></div><div><strong>'+nf(joint)+' nașteri</strong><span>'+(joint?rarePercent(joint,totalBirths):'Neobservat în interval')+'</span></div></div>'}
@@ -769,7 +799,7 @@ function decorateResultHelp(x){
  help($('signature'),'Metoda grupată',achievementExplain(x,'Metoda grupată (alternativă)')+' Rezultatul intermediar poate diferi de metoda directă.');
  help($('birthInsight'),'Datele INS','Frecvența semnăturii numerice este calculată pe nașterile din 1995–2025. O dată din afara perioadei nu are observație exactă.');
  const ordered=orderedBadges(x);
- for(const el of document.querySelectorAll('#masterPanel .achievement-card')){const [label,n]=ordered[+el.dataset.achievementIndex],count=achievementCount(label,n);help(el,n+' · '+label,achievementExplain(x,label)+' '+nf(count)+' nașteri din '+nf(totalBirths)+' ('+rarePercent(count,totalBirths)+'). '+badgeRank(x,label,n).label+'. '+(count?'':'Neobservat în perioada INS; nu înseamnă imposibilitate.')+' Rangul indică structura calculului, nu probabilitatea sau valoarea unei persoane.');}
+ for(const el of document.querySelectorAll('#masterPanel .achievement-card')){const [label,n]=ordered[+el.dataset.achievementIndex],count=achievementCount(label,n);help(el,n+' · '+label,nf(count)+' nașteri din '+nf(totalBirths)+' ('+rarePercent(count,totalBirths)+'). '+(count?'Frecvență în perioada 1995–2025.':'Neobservat în perioada INS 1995–2025.'));}
  help(document.querySelector('.master-of-masters'),'Master of Masters','Același Master Number prin metoda directă, grupată și separată, plus Master Numbers în anul redus și în ziua + luna, care împreună produc acel rezultat. '+nf(masterOfMastersByNumber.get(x.direct.final)||0)+' nașteri pentru '+pathLabel(x.direct.final)+'; '+nf(masterOfMastersCount)+' pentru toate numerele Master împreună. Insignele suplimentare nu împiedică obținerea distincției. Distincție simbolică.');
  for(const el of document.querySelectorAll('.achievement-joint'))help(el,el.classList.contains('achievement-triple')?'Același Master Number prin trei metode':'Toate insignele simultan',el.classList.contains('achievement-triple')?'Numărăm nașterile cu același Master Number la toate cele trei metode de calcul, independent de celelalte insigne.':'Numărăm fiecare naștere care îndeplinește toate condițiile acestor insigne. Pot exista și alte insigne; probabilitățile nu se înmulțesc.');
  help(document.querySelector('.master-pair-personal'),'33 prin două Master Numbers','Cel puțin una dintre cele trei împărțiri A+B produce 11 + 22 sau 22 + 11. Aceasta nu impune Life Path direct 33/6.');
