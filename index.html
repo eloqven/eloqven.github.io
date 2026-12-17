@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="life-path-version" content="2.7.0">
+<meta name="life-path-version" content="2.7.1">
 <meta name="theme-color" content="#ffffff">
 <meta name="description" content="Calculează-ți numărul Life Path din data nașterii. Descoperă traseul numeric, Master Numbers 11, 22, 33 și cât de comună este data ta în 6.532.338 de nașteri din România (INS, 1995–2025).">
 <meta property="og:title" content="Calculează-ți propriul Life Path">
@@ -244,7 +244,7 @@ const $=id=>document.getElementById(id),nf=n=>Number(n).toLocaleString('ro-RO'),
 const digitSum=n=>String(Math.abs(n)).split('').reduce((s,c)=>s+Number(c),0);
 const root=n=>n>0?1+(n-1)%9:0;
 function reduce(n){const trace=[n];while(n>9&&![11,22,33].includes(n)){n=digitSum(n);trace.push(n)}return {final:n,trace}}
-function parseBirth(day,month,year){let d=Number(day),m=Number(month),y=Number(year);if(!/^\d{1,2}$/.test(String(day))||!/^\d{1,2}$/.test(String(month))||!/^\d{4}$/.test(String(year))||!Number.isInteger(d)||!Number.isInteger(m)||!Number.isInteger(y)||y<1800||y>new Date().getFullYear()||m<1||m>12||d<1||d>31)return null;let x=new Date(Date.UTC(y,m-1,d));if(x.getUTCFullYear()!==y||x.getUTCMonth()!==m-1||x.getUTCDate()!==d)return null;const now=new Date();if(x.getTime()>Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()))return null;return {d,m,y}}
+function parseBirth(day,month,year){let d=Number(day),m=Number(month),y=Number(year);if(!/^\d{1,2}$/.test(String(day))||!/^\d{1,2}$/.test(String(month))||!/^\d{4}$/.test(String(year))||!Number.isInteger(d)||!Number.isInteger(m)||!Number.isInteger(y)||y<1911||y>new Date().getFullYear()||m<1||m>12||d<1||d>31)return null;let x=new Date(Date.UTC(y,m-1,d));if(x.getUTCFullYear()!==y||x.getUTCMonth()!==m-1||x.getUTCDate()!==d)return null;const now=new Date();if(x.getTime()>Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()))return null;return {d,m,y}}
 const isMaster=n=>[11,22,33].includes(n);
 const pathLabel=n=>isMaster(n)?n+"/"+root(n):String(n);
 function analyze(x){
@@ -510,7 +510,7 @@ $('birthform').addEventListener('submit',e=>{e.preventDefault();if(!dataValid)re
 $('showSource').onclick=()=>{const open=$('metoda').classList.contains('hidden');$('metoda').classList.toggle('hidden',!open);$('showSource').setAttribute('aria-expanded',String(open));if(open)$('metoda').scrollIntoView({behavior:'smooth',block:'start'})};$('navSource').onclick=e=>{e.preventDefault();$('metoda').classList.remove('hidden');$('showSource').setAttribute('aria-expanded','true');$('metoda').scrollIntoView({behavior:'smooth',block:'start'})};$('share').onclick=async()=>{if(!last)return;const x=last,text=x.d+'.'+String(x.m).padStart(2,'0')+'.'+x.y+' · Life Path '+pathLabel(x.direct.final)+' · '+x.a+' + '+x.b+' = '+x.direct.trace.join(' → ')+'\nhttps://eloqven.github.io/';let copied=false;try{await navigator.clipboard.writeText(text);copied=true}catch{let t=document.createElement('textarea');t.value=text;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.append(t);t.select();try{copied=document.execCommand('copy')===true}catch{}finally{t.remove()}}if(last!==x)return;$('share').textContent=copied?'Copiat ✓':'Copiere nereușită';if(copied){$('copyFallback').classList.add('hidden');$('copyFallback').value=''}else{const box=$('copyFallback');box.value=text;box.classList.remove('hidden');box.focus();box.select()}};
 const dataValid=totalBirths===6532338&&rows.length===11323&&rows.every(r=>Number.isInteger(r.n)&&r.n>=0);
 const today=new Date();
-const yearOptions=Array.from({length:today.getFullYear()-1800+1},(_,i)=>today.getFullYear()-i);
+const yearOptions=Array.from({length:today.getFullYear()-1911+1},(_,i)=>today.getFullYear()-i);
 $('year').innerHTML=yearOptions.map(y=>'<option value="'+y+'" '+(y===1995?'selected':'')+'>'+y+'</option>').join('');
 $('month').innerHTML=labels.map((name,i)=>'<option value="'+(i+1)+'">'+name+'</option>').join('');
 function openDayMenu(open){$('dayMenu').hidden=!open;$('dayButton').setAttribute('aria-expanded',String(open))}
