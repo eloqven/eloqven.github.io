@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>if(new URLSearchParams(location.search).get("v")==="2.0")location.replace("/experiment/?v=2.0");</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="life-path-version" content="2.7.11">
+<meta name="life-path-version" content="2.7.12">
 <meta name="theme-color" content="#ffffff">
 <meta name="description" content="Calculează-ți numărul Life Path din data nașterii. Descoperă traseul numeric, Master Numbers 11, 22, 33 și cât de comună este data ta în 6.532.338 de nașteri din România (INS, 1995–2025).">
 <meta property="og:title" content="Calculează-ți propriul Life Path">
@@ -211,7 +211,7 @@ a{color:var(--aqua)}a:hover{text-decoration:none}button,input,select{font:inheri
 .path-logo{width:1em;height:1em;display:inline-block;vertical-align:-.1em;flex-shrink:0}
 .brand b{display:inline-flex;vertical-align:middle;margin-right:5px}.brand .path-logo{width:25px;height:25px}
 .hero h1{margin:0 auto 10px;line-height:1.04}.hero h1 .path-logo{width:.76em;height:.76em;color:var(--accent);vertical-align:-.08em}
-.hero{padding:clamp(28px,5vh,58px) 0 14px}.calculator{max-width:660px}.calculator:has(.result.show){max-width:915px}.calculator:has(.result.show) #birthform{max-width:590px}
+.hero{padding:clamp(28px,5vh,58px) 0 14px}.calculator{max-width:660px}.calculator:has(.result.show){max-width:915px}.calculator:has(.result.show) #birthform{max-width:none;width:100%;margin-inline:auto}
 .cardhead h2{margin:0;font-size:21px}.date-selector{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:12px;margin:18px 0 10px}
 .date-button{height:51px;width:100%;border:1px solid var(--date-day);border-radius:11px;background:var(--panel);color:var(--date-day);padding:0 12px;display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:650;gap:4px}
 .day-menu{margin-top:8px;padding:12px 14px 14px;background:var(--panel);border:1px solid var(--stroke);border-radius:14px}
@@ -251,7 +251,19 @@ body,.card,.topbar,.field select,.date-button,.day-menu,.calendar-days button,.b
 @keyframes tipIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:450px){.barrow[data-help],.route-group[data-help],.route-child[data-help]{padding-right:21px}.barrow>.context-info,.route-group>.context-info,.route-child>.context-info{width:16px;height:16px}.route-group[data-help] .route-child[data-help]{margin-right:-16px}}
 @media(prefers-reduced-motion:reduce){.context-tip{animation:none}}
- .resultdesc .exact-birth-note{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--stroke);font-size:14px;color:var(--muted)}.exact-birth-note strong{color:var(--accent);font-weight:750;font-variant-numeric:tabular-nums}.exact-birth-note[hidden]{display:none!important} </style>
+ .resultdesc .exact-birth-note{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--stroke);font-size:14px;color:var(--muted)}.exact-birth-note strong{color:var(--accent);font-weight:750;font-variant-numeric:tabular-nums}.exact-birth-note[hidden]{display:none!important} 
+/* Compact achievement collection; rarity uses the observed INS frequency. */
+#birthform{width:100%;margin-inline:auto}.date-selector{width:100%}.calculate-row{width:100%;justify-content:center}
+.achievement-header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.achievement-header .smalltitle{margin:0}.achievement-counter{color:var(--muted);font-size:11px;white-space:nowrap}
+.achievement-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:10px}
+.master-chip.achievement-card{--medal:#c29c60;position:relative;display:grid;grid-template-columns:62px minmax(0,1fr);align-items:center;gap:10px;padding:12px 28px 12px 10px;background:var(--panel);border-color:color-mix(in srgb,var(--medal) 65%,var(--stroke));border-radius:12px;min-width:0;animation:achievementIn .48s ease-out var(--badge-delay) both}
+.achievement-card.rar{--medal:#839aab}.achievement-card.epic{--medal:#a68ad5}.achievement-card.legendar{--medal:#cda04d}.achievement-card.mitic{--medal:#d389ce}.achievement-card.unobserved{--medal:#b1a3b8;border-style:dashed}
+.achievement-emblem{position:relative;width:62px;height:70px;color:var(--medal);display:grid;place-items:center}.achievement-emblem svg{position:absolute;inset:0;width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:1.6}.crest-fill{fill:color-mix(in srgb,var(--medal) 13%,var(--panel))}.crest-inner{opacity:.55}.crest-star{stroke-linecap:round;stroke-linejoin:round}.master-chip .achievement-emblem strong{position:relative;font:600 27px Georgia,serif;color:inherit;transform:translateY(-2px)}
+.achievement-copy{display:grid;gap:3px;min-width:0}.master-chip .achievement-title{font-size:12px;color:var(--ink);font-weight:650;line-height:1.35}.master-chip .achievement-tier{font-size:10px;font-weight:750;text-transform:uppercase;letter-spacing:.08em;color:var(--medal)}.master-chip .achievement-frequency{font-size:18px;font-weight:750;color:var(--ink);font-variant-numeric:tabular-nums}.master-chip .achievement-count{color:var(--muted);font-size:11px}
+.achievement-card>.context-info{position:absolute;top:8px;right:7px}.achievement-joint{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:12px;border:1px solid var(--stroke);border-radius:9px;padding:10px 12px;background:var(--panel);position:relative;padding-right:35px}.achievement-joint>div{display:grid;gap:3px}.achievement-joint>div:nth-child(2){text-align:right}.achievement-joint strong{font-size:13px;color:var(--accent)}.achievement-joint span{font-size:11px;color:var(--muted)}.achievement-joint>.context-info{position:absolute;right:8px;top:8px}
+:root:not([data-theme="dark"]) .achievement-card.rar{--medal:#486475}:root:not([data-theme="dark"]) .achievement-card.epic{--medal:#71449e}:root:not([data-theme="dark"]) .achievement-card.legendar{--medal:#95600b}:root:not([data-theme="dark"]) .achievement-card.mitic{--medal:#963d80}:root:not([data-theme="dark"]) .achievement-card.unobserved{--medal:#75617e}:root:not([data-theme="dark"]) .master-chip.achievement-card{background:var(--panel)}
+@keyframes achievementIn{from{opacity:0;transform:translateY(9px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}@media(prefers-reduced-motion:reduce){.master-chip.achievement-card{animation:none}}@media(max-width:450px){.achievement-grid{grid-template-columns:1fr}.achievement-joint{flex-wrap:wrap}.achievement-joint>div:nth-child(2){text-align:left}}
+.master-chip .achievement-emblem strong.date-day,.master-chip .achievement-emblem strong.route-a{color:var(--date-day)}.master-chip .achievement-emblem strong.date-month{color:var(--date-month)}.master-chip .achievement-emblem strong.date-year{color:var(--date-year)}.context-tip :is(.date-day,.date-month,.date-year,.tip-combined){font-weight:650}.context-tip .date-day{color:var(--date-day)}.context-tip .date-month{color:var(--date-month)}.context-tip .date-year{color:var(--date-year)}.context-tip .tip-combined{color:var(--date-day)} </style>
 </head>
 <body>
 <header class="topbar"><div class="container topinner"><a class="brand" href="#sus"><b><svg class="path-logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 38 24 11l10 14 7-10 18 23M18 20l6 5 5-6M33 53c-12-5-15-11-8-16 5-4 14-4 15-10M45 55c-8-7-10-11-5-16 3-3 5-5 5-8" stroke="currentColor" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/></svg></b> LIFE PATH <span class="brand-region">/ România</span></a><nav class="navlinks"><a href="#calculator">Calculator</a><a id="navStats" class="hidden" href="#statistici">Statistici</a><a href="#surse" id="navSource">Sursa</a><button id="themeToggle" class="theme-toggle" type="button" aria-label="Activează tema întunecată" title="Activează tema întunecată"><svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.25"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.93 4.93l2.12 2.12m9.9 9.9 2.12 2.12M4.93 19.07l2.12-2.12m9.9-9.9 2.12-2.12"/></svg><svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 15.1A8.8 8.8 0 0 1 8.9 3.5 9 9 0 1 0 20.5 15.1Z"/></svg></button></nav></div></header>
@@ -519,14 +531,49 @@ function renderYearExplorer(arr,x){
 let last=null;
 function part(kind,value){return '<span class="date-'+kind+'">'+value+'</span>'}
 function digitExpression(value,width=0){return String(value).padStart(width,'0').split('').join('+')}
+const achievementCounts=new Map();
+for(const r of rows)for(const [label,n] of r.masters){const key=label+'|'+n;achievementCounts.set(key,(achievementCounts.get(key)||0)+r.n)}
+const achievementShort={'Life Path · metoda directă':'Metoda directă','Metoda grupată (alternativă)':'Metoda grupată','Metoda separată (alternativă)':'Metoda separată','Adunarea numerelor întregi (alternativă)':'Numere întregi','Ziua':'Ziua','Luna':'Luna','Anul':'Anul','Ziua + luna':'Ziua + luna'};
+function achievementCount(label,n){return achievementCounts.get(label+'|'+n)||0}
+function achievementJoint(badges){return rows.reduce((sum,r)=>sum+(badges.every(([l,n])=>r.masters.some(([rl,rn])=>l===rl&&n===rn))?r.n:0),0)}
+const tipPart=(kind,value)=>'⟦'+kind+':'+value+'⟧';
+function achievementExplain(x,label){
+ const trace=r=>r.trace.join(' → '),d=v=>tipPart('day',v),m=v=>tipPart('month',v),y=v=>tipPart('year',v),dm=v=>tipPart('dm',v);
+ switch(label){
+ case 'Ziua':return d('Ziua '+x.d+' → '+reduce(x.d).final)+'.';
+ case 'Luna':return m('Luna '+x.m+' → '+reduce(x.m).final)+'.';
+ case 'Anul':return 'Cifrele '+y('anului '+digitExpression(x.y)+' = '+trace(x.yr))+'.';
+ case 'Ziua + luna':return d(x.d)+' + '+m(x.m)+' = '+dm(trace(x.dm))+'.';
+ case 'Life Path · metoda directă':return 'Suma tuturor cifrelor: '+d(digitExpression(x.d,2))+' + '+m(digitExpression(x.m,2))+' + '+y(digitExpression(x.y))+' = '+trace(x.direct)+'.';
+ case 'Metoda grupată (alternativă)':return d('Ziua')+' + '+m('luna')+': '+d(x.d)+' + '+m(x.m)+' = '+dm(trace(x.dm))+'; '+y('anul: '+digitExpression(x.y)+' = '+trace(x.yr))+'. '+dm(x.pA)+' + '+y(x.pB)+' = '+trace(x.grouped)+'.';
+ case 'Metoda separată (alternativă)':return 'Componente reduse separat: '+d(x.d+' → '+x.components[0])+', '+m(x.m+' → '+x.components[1])+', '+y(digitExpression(x.y)+' → '+x.components[2])+'. '+d(x.components[0])+' + '+m(x.components[1])+' + '+y(x.components[2])+' = '+trace(x.byComp)+'.';
+ default:return d(x.d)+' + '+m(x.m)+' + '+y(x.y)+' = '+trace(x.whole)+'.';
+ }
+}
+function achievementRarity(n){return n===0?'Neobservat':n/totalBirths<.001?'Mitic':n/totalBirths<.01?'Legendar':n/totalBirths<.05?'Epic':'Rar'}
+function renderAchievements(x){
+ const panel=$('masterPanel'),hits=masterPairMatches(x);
+ panel.classList.toggle('hidden',!x.masters.length&&!hits.length);
+ if(!x.masters.length&&!hits.length){panel.innerHTML='';return}
+ const ordered=[...x.masters].sort((a,b)=>achievementCount(...a)-achievementCount(...b)||b[1]-a[1]||a[0].localeCompare(b[0],'ro'));
+ const emblem='<svg viewBox="0 0 64 72" aria-hidden="true"><path class="crest-fill" d="M32 2 58 14v25c0 14-13 25-26 31C19 64 6 53 6 39V14Z"/><path class="crest-inner" d="M32 7 53 17v22c0 11-10 20-21 26-11-6-21-15-21-26V17Z"/><path class="crest-star" d="m32 10 2 4 4 2-4 2-2 4-2-4-4-2 4-2ZM18 47l3 4m25-4-3 4M23 56l9 5 9-5"/></svg>';
+ panel.innerHTML='<div class="achievement-header"><div class="smalltitle">Master Numbers descoperite în data ta</div><span class="achievement-counter">'+ordered.length+' insigne</span></div><div class="master-list achievement-grid">'+ordered.map(([label,n],i)=>{
+ const count=achievementCount(label,n),rarity=achievementRarity(count),cls=label==='Ziua'?'date-day':label==='Luna'?'date-month':label==='Anul'?'date-year':label==='Ziua + luna'?'route-a':'';
+ return '<div class="master-chip achievement-card '+(count===0?'unobserved':rarity.toLowerCase())+'" data-achievement-index="'+i+'" style="--badge-delay:'+Math.min(i*55,330)+'ms"><div class="achievement-emblem '+cls+'">'+emblem+'<strong class="'+cls+'">'+n+'</strong></div><div class="achievement-copy"><span class="achievement-title">'+achievementShort[label]+'</span><span class="achievement-tier">'+rarity+'</span><span class="achievement-frequency">'+(count?rarePercent(count,totalBirths):'0 observații')+'</span><span class="achievement-count">'+nf(count)+' nașteri</span></div></div>'
+ }).join('')+'</div>';
+ const three=ordered.filter(([label])=>['Life Path · metoda directă','Metoda grupată (alternativă)','Metoda separată (alternativă)'].includes(label));
+ const sameThree=three.length===3&&three.every(([,n])=>n===three[0][1]);
+ if(sameThree){const n=three[0][1],joint=achievementJoint(three);panel.innerHTML+='<div class="achievement-joint achievement-triple"><div><strong>'+n+' prin toate cele trei metode</strong><span>Metoda directă, grupată și separată</span></div><div><strong>'+nf(joint)+' nașteri</strong><span>'+(joint?rarePercent(joint,totalBirths):'Neobservat în interval')+'</span></div></div>'}
+ if(ordered.length>1&&(!sameThree||ordered.length>three.length)){const joint=achievementJoint(ordered);panel.innerHTML+='<div class="achievement-joint"><div><strong>Toate insignele tale simultan</strong><span>Intersecția exactă în setul INS 1995–2025</span></div><div><strong>'+nf(joint)+' nașteri</strong><span>'+(joint?rarePercent(joint,totalBirths):'Neobservat în interval')+'</span></div></div>'}
+ if(hits.length)panel.innerHTML+='<div class="master-pair-personal"><strong>33 / (22 + 11)</strong><span>'+hits.map(h=>h.def.label+' · '+pairMarkup(h.a,h.b,h.def)).join(' · ')+'</span></div>';
+ panel.innerHTML+='<p class="note">Raritatea este raportată la toate nașterile INS 1995–2025. Zero observații nu înseamnă imposibilitate. Nivelurile de achievement sunt convenții ale site-ului.</p>';
+}
 function draw(x){
  last=x;const k=x.direct.final,meaning=interpretations[k],rawKey=x.a+'|'+x.b;
  $('result').classList.add('show');$('big').textContent=pathLabel(k);$('big').classList.toggle('master-result',isMaster(k));$('alias').textContent=meaning[0];$('interpretTitle').textContent='Life Path '+pathLabel(k)+' — '+meaning[0];$('interpret').textContent=meaning[1];$('resultdate').innerHTML=part('day',x.d)+' '+part('month',labels[x.m-1].toLowerCase())+' '+part('year',x.y);
  $('steps').innerHTML=part('day',digitExpression(x.d,2))+' <span class="arrow">+</span> '+part('month',digitExpression(x.m,2))+' <span class="arrow">+</span> '+part('year',digitExpression(x.y))+' <span class="arrow">=</span> '+x.direct.trace.map((n,i)=>(i?'<span class="arrow">→</span>':'')+'<span class="step '+(isMaster(n)?'master-step':'')+'">'+n+'</span>').join('');
  $('subline').textContent='Rădăcina digitală: '+x.root+'. '+(isMaster(k)?'Life Path păstrează Master Number '+k+'.':'Numărul final este '+k+'. Master Numbers intermediare sunt păstrate mai jos.');
- const pairHits=masterPairMatches(x);const panel=$('masterPanel');panel.classList.toggle('hidden',!x.masters.length&&!pairHits.length);const orderedMasters=[...x.masters].sort((a,b)=>(b[0]==='Life Path · metoda directă')-(a[0]==='Life Path · metoda directă')||b[1]-a[1]);
- panel.innerHTML=x.masters.length?'<div class="smalltitle">Master Numbers descoperite în data ta</div><div class="master-list">'+orderedMasters.map(([label,n])=>{const cls=label==='Ziua'?'date-day':label==='Luna'?'date-month':label==='Anul'?'date-year':label==='Ziua + luna'?'route-a':'';return '<div class="master-chip"><strong class="'+cls+'">'+n+'</strong><span class="'+cls+'">'+label+'</span></div>'}).join('')+'</div><p class="note">Aceste numere apar în componente sau în metodele indicate. Un Master Number intermediar nu este automat Life Path final.</p>':'';
- if(pairHits.length)panel.innerHTML+='<div class="master-pair-personal"><strong>33 / (22 + 11)</strong><span>'+pairHits.map(h=>h.def.label+' · '+pairMarkup(h.a,h.b,h.def)).join(' · ')+'</span></div>';
+ renderAchievements(x);
  $('directTrail').innerHTML=routePair(x.a,x.b)+' = '+x.direct.trace.join(' → ');
  $('primaryNote').textContent='Suma tuturor cifrelor: păstrăm 11, 22 și 33. Notația '+pathLabel(k)+' indică '+(isMaster(k)?'Master Number '+k+' și rădăcina digitală '+x.root+'.':'rădăcina digitală.');
  $('signature').innerHTML=routePair(x.pA,x.pB)+' = '+x.grouped.trace.join(' → ');
@@ -607,9 +654,13 @@ function help(el,title,body,icon=true){
  const info=el.querySelector(':scope > .context-info');if(info)info.setAttribute('aria-label','Explică: '+title);
 }
 function closeHelp(){if(helpTarget)helpTarget.removeAttribute('aria-describedby');helpTarget=null;helpPinned=false;helpBox.hidden=true}
+function appendColoredHelp(target,value){
+ const tokens=/⟦(day|month|year|dm):([^⟧]*)⟧|(?<![\p{L}\p{N}])(?:ziu(?:a|ei)|zilnic(?:ă|e)?|lun(?:a|ii|ă)|an(?:ul(?:ui)?|i)?)(?![\p{L}\p{N}])/giu;
+ let at=0;for(const match of String(value).matchAll(tokens)){target.append(value.slice(at,match.index));const word=match[2]??match[0],kind=match[1]??(/^(zi)/i.test(word)?'day':/^lun/i.test(word)?'month':'year');const span=document.createElement('span');span.className=kind==='dm'?'tip-combined':'date-'+kind;span.textContent=word;target.append(span);at=match.index+match[0].length}target.append(value.slice(at))
+}
 function showHelp(el,pinned=false){
  if(!el?.dataset.help||!el.isConnected)return;if(helpTarget&&helpTarget!==el)helpTarget.removeAttribute('aria-describedby');
- helpTarget=el;helpPinned=pinned;helpBox.replaceChildren();const strong=document.createElement('strong');strong.textContent=el.dataset.helpTitle;const body=document.createElement('div');body.textContent=el.dataset.help;helpBox.append(strong,body);helpBox.hidden=false;el.setAttribute('aria-describedby',helpBox.id);
+ helpTarget=el;helpPinned=pinned;helpBox.replaceChildren();const strong=document.createElement('strong');appendColoredHelp(strong,el.dataset.helpTitle);const body=document.createElement('div');appendColoredHelp(body,el.dataset.help);helpBox.append(strong,body);helpBox.hidden=false;el.setAttribute('aria-describedby',helpBox.id);
  const r=el.getBoundingClientRect(),w=helpBox.offsetWidth,h=helpBox.offsetHeight;
  helpBox.style.left=Math.max(12,Math.min(innerWidth-w-12,r.left+(r.width-w)/2))+'px';helpBox.style.top=Math.max(8,Math.min(innerHeight-h-8,r.bottom+h+12<=innerHeight?r.bottom+9:r.top-h-9))+'px';
 }
@@ -621,7 +672,7 @@ document.addEventListener('pointerdown',e=>{if(e.target.closest?.('.context-info
 document.addEventListener('click',e=>{const b=e.target.closest?.('.context-info');if(b){e.preventDefault();e.stopPropagation();const t=b.parentElement;if(helpTarget===t&&helpPinned)closeHelp();else showHelp(t,true)}else if(helpPinned)closeHelp()},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeHelp()});window.addEventListener('resize',closeHelp);document.addEventListener('scroll',()=>{if(!helpPinned)closeHelp();else if(!helpTarget?.isConnected)closeHelp()},true);
 function decorateRankingHelp(){for(const el of $('bars').querySelectorAll('.barrow')){const k=+el.dataset.lpKey,n=+el.dataset.count,base=root(k);const type=k<=9?'Toate nașterile cu rădăcina digitală '+k+', inclusiv eventualele Master Numbers.':isMaster(k)?'Metoda directă se oprește la '+k+'. Aceste nașteri sunt deja incluse în rădăcina '+base+'.':'Subset experimental: suma directă trece prin '+k+'. Este inclus în rădăcina '+base+'.';help(el,'Life Path '+pathLabel(k),type+' '+nf(n)+' nașteri / '+nf(totalBirths)+' = '+rarePercent(n,totalBirths)+'.')}}
-function schemeDescription(def){return 'A = '+def.a.map(k=>partLabels[k]).join(' + ')+'; B = '+def.b.map(k=>partLabels[k]).join(' + ')+'. Componentele se reduc conform schemei, păstrând 11, 22 și 33.'}
+function schemeDescription(def){return 'A = '+def.a.map(k=>tipPart(k,partLabels[k])).join(' + ')+'; B = '+def.b.map(k=>tipPart(k,partLabels[k])).join(' + ')+'. Componentele se reduc conform schemei, păstrând 11, 22 și 33.'}
 function decorateRouteHelp(parent,p){
  const {def,groups}=p;
  for(const el of parent.querySelectorAll('.route-group')){const key=el.dataset.group,g=groups.get(key);if(!g)continue;const sub=[...g.children].filter(([c,n])=>c!==key&&n>0);help(el,'Grup '+g.a+' + '+g.b,schemeDescription(def)+' Total inclusiv: '+nf(g.n)+' nașteri. '+(sub.length?'Include '+sub.length+' subcombinații distincte; apasă pe rând pentru detalii.':'Nu există subcombinații distincte observate.'));for(const ch of el.querySelectorAll('.route-child')){const n=+ch.dataset.count;help(ch,'Subcombinație '+ch.dataset.a+' + '+ch.dataset.b,nf(n)+' nașteri, deja incluse în grupul '+g.a+' + '+g.b+'. '+rarePercent(n,g.n)+' din totalul grupului. '+schemeDescription(def))}}
@@ -637,10 +688,11 @@ function decorateSummaryHelp(){
 }
 function decorateResultHelp(x){
  help(document.querySelector('.numbermedallion'),'Numărul tău','Rădăcina digitală a datei este '+x.root+'. '+(isMaster(x.direct.final)?'Metoda directă păstrează '+x.direct.final+' ca Master Number.':'Metoda directă se reduce la '+x.direct.final+'.')+' Interpretările sunt simbolice, nu predicții.');
- help($('directTrail'),'Metoda directă','Adunăm cifrele zilei, lunii și anului: '+x.a+' + '+x.b+' = '+x.total+'. Reducem până la o cifră sau la 11, 22, 33.');
- help($('signature'),'Metoda grupată','Reducem separat suma numerelor zi + lună și suma cifrelor anului, apoi le adunăm. Rezultatul intermediar poate diferi de metoda directă.');
+ help($('signature'),'Metoda grupată',achievementExplain(x,'Metoda grupată (alternativă)')+' Rezultatul intermediar poate diferi de metoda directă.');
  help($('birthInsight'),'Datele INS','Frecvența semnăturii numerice este calculată pe nașterile din 1995–2025. O dată din afara perioadei nu are observație exactă.');
- for(const el of document.querySelectorAll('#masterPanel .master-chip'))help(el,'Master Number intermediar','Numărul apare în componenta sau metoda indicată. Nu este automat rezultatul final al metodei directe.');
+ const ordered=[...x.masters].sort((a,b)=>achievementCount(...a)-achievementCount(...b)||b[1]-a[1]||a[0].localeCompare(b[0],'ro'));
+ for(const el of document.querySelectorAll('#masterPanel .achievement-card')){const [label,n]=ordered[+el.dataset.achievementIndex],count=achievementCount(label,n);help(el,n+' · '+label,achievementExplain(x,label)+' '+nf(count)+' nașteri din '+nf(totalBirths)+' ('+rarePercent(count,totalBirths)+'). '+(count?'Nivel: '+achievementRarity(count)+'.':'Neobservat în perioada INS; nu înseamnă imposibilitate.')+' Niveluri: rar ≥ 5%, epic 1–5%, legendar 0,1–1%, mitic sub 0,1% (frecvență pozitivă).')}
+ for(const el of document.querySelectorAll('.achievement-joint'))help(el,el.classList.contains('achievement-triple')?'Același Master Number prin trei metode':'Toate insignele simultan',el.classList.contains('achievement-triple')?'Numărăm nașterile cu același Master Number la toate cele trei metode de calcul, independent de celelalte insigne.':'Numărăm fiecare naștere care îndeplinește toate condițiile acestor insigne. Pot exista și alte insigne; probabilitățile nu se înmulțesc.');
  help(document.querySelector('.master-pair-personal'),'33 prin două Master Numbers','Cel puțin una dintre cele trei împărțiri A+B produce 11 + 22 sau 22 + 11. Aceasta nu impune Life Path direct 33/6.');
  const labelHelp={'calendarLabel':['Ziua analizată','Aceeași zi și lună, în toți anii disponibili.'],'dayTotal':['Totalul zilei','Suma nașterilor în ziua și luna analizată, în perioada INS.'],'rank':['Clasament','Locul calculat după media rapoartelor anuale, nu după suma brută. 29 februarie este tratată separat.'],'relative':['Față de media anuală','Media rapoartelor dintre nașterile din această zi și media zilnică a fiecărui an. 100% înseamnă egalitate cu media.']};
  for(const [id,[title,body]] of Object.entries(labelHelp))help($(id)?.parentElement?.querySelector('span'),title,body);
