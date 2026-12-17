@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>if(new URLSearchParams(location.search).get("v")==="2.0")location.replace("/experiment/?v=2.0");</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="life-path-version" content="2.7.20">
+<meta name="life-path-version" content="2.7.21">
 <meta name="theme-color" content="#ffffff">
 <meta name="description" content="Calculează-ți numărul Life Path din data nașterii. Descoperă traseul numeric, Master Numbers 11, 22, 33 și cât de comună este data ta în 6.532.338 de nașteri din România (INS, 1995–2025).">
 <meta property="og:title" content="Calculează-ți propriul Life Path">
@@ -319,7 +319,7 @@ body,.card,.topbar,.field select,.date-button,.day-menu,.calendar-days button,.b
 .achievement-tip-crest .crest-colors{bottom:4.5px;left:11px;right:11px;height:1.5px;gap:.5px}
 .achievement-tip-crest>svg{width:31px;height:37px;fill:none;stroke:var(--accent);stroke-width:1.7}
 .achievement-tip-crest>svg path:last-child{fill:color-mix(in srgb,var(--accent) 24%,var(--panel))}
-</style>
+.context-tip{white-space:pre-line}</style>
 </head>
 <body>
 <header class="topbar"><div class="container topinner"><a class="brand" href="#sus"><b><svg class="path-logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 38 24 11l10 14 7-10 18 23M18 20l6 5 5-6M33 53c-12-5-15-11-8-16 5-4 14-4 15-10M45 55c-8-7-10-11-5-16 3-3 5-5 5-8" stroke="currentColor" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/></svg></b> LIFE PATH <span class="brand-region">/ România</span></a><nav class="navlinks"><a href="#calculator">Calculator</a><a id="navStats" class="hidden" href="#statistici">Statistici</a><a href="#surse" id="navSource">Sursa</a><button id="themeToggle" class="theme-toggle" type="button" aria-label="Activează tema întunecată" title="Activează tema întunecată"><svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.25"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.93 4.93l2.12 2.12m9.9 9.9 2.12 2.12M4.93 19.07l2.12-2.12m9.9-9.9 2.12-2.12"/></svg><svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 15.1A8.8 8.8 0 0 1 8.9 3.5 9 9 0 1 0 20.5 15.1Z"/></svg></button></nav></div></header>
@@ -818,7 +818,7 @@ function decorateResultHelp(x){
  help($('signature'),'Metoda grupată',achievementExplain(x,'Metoda grupată (alternativă)')+' Rezultatul intermediar poate diferi de metoda directă.');
  help($('birthInsight'),'Datele INS','Frecvența semnăturii numerice este calculată pe nașterile din 1995–2025. O dată din afara perioadei nu are observație exactă.');
  const ordered=orderedBadges(x);
- for(const el of document.querySelectorAll('#masterPanel .achievement-card')){const [label,n]=ordered[+el.dataset.achievementIndex],count=achievementCount(label,n);help(el,n+' · '+label,nf(count)+' nașteri din '+nf(totalBirths)+' ('+rarePercent(count,totalBirths)+'). '+(count?'Frecvență în perioada 1995–2025.':'Neobservat în perioada INS 1995–2025.'));}
+ for(const el of document.querySelectorAll('#masterPanel .achievement-card')){const [label,n]=ordered[+el.dataset.achievementIndex],count=achievementCount(label,n);help(el,n+' · '+label,nf(count)+' nașteri din '+nf(totalBirths)+' ('+rarePercent(count,totalBirths)+').\n'+(count?'Frecvență în perioada 1995–2025.':'Neobservat în perioada INS 1995–2025.'));}
  help(document.querySelector('.master-of-masters'),'Master of Masters','Același Master Number prin metoda directă, grupată și separată, plus Master Numbers în anul redus și în ziua + luna, care împreună produc acel rezultat. '+nf(masterOfMastersByNumber.get(x.direct.final)||0)+' nașteri pentru '+pathLabel(x.direct.final)+'; '+nf(masterOfMastersCount)+' pentru toate numerele Master împreună. Insignele suplimentare nu împiedică obținerea distincției. Distincție simbolică.');
  for(const el of document.querySelectorAll('.achievement-joint'))help(el,el.classList.contains('achievement-triple')?'Același Master Number prin trei metode':'Toate insignele simultan',el.classList.contains('achievement-triple')?'Numărăm nașterile cu același Master Number la toate cele trei metode de calcul, independent de celelalte insigne.':'Numărăm fiecare naștere care îndeplinește toate condițiile acestor insigne. Pot exista și alte insigne; probabilitățile nu se înmulțesc.');
  help(document.querySelector('.master-pair-personal'),'33 prin două Master Numbers','Cel puțin una dintre cele trei împărțiri A+B produce 11 + 22 sau 22 + 11. Aceasta nu impune Life Path direct 33/6.');
