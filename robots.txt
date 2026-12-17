@@ -1,0 +1,4 @@
+# Life Path Romania — calculator și statistici de naștere
+User-agent: *
+Allow: /
+Sitemap: https://eloqven.github.io/sitemap.xml
