@@ -442,7 +442,7 @@ body {
 .motion-lab-slider input{width:100%;accent-color:var(--accent)}
 .motion-lab-section-title{font-size:12px;font-weight:750;margin:16px 0 10px}
 .motion-wheel-wrap{display:grid;place-items:center;padding:8px 0 12px}
-.motion-wheel{position:relative;width:208px;height:208px;border-radius:50%;background:conic-gradient(#ff3434,#ffdb35,#72e34c,#29d8c5,#348bff,#a64dff,#f13bb8,#ff3434);border:1px solid #ffffff55;box-shadow:inset 0 0 0 1px #0002,0 8px 28px #0003}
+.motion-wheel{position:relative;width:208px;height:208px;border-radius:50%;background:radial-gradient(circle,#fff 0%,#ffffff00 76%),conic-gradient(#ff3434,#ffdb35,#72e34c,#29d8c5,#348bff,#a64dff,#f13bb8,#ff3434);border:1px solid #ffffff55;box-shadow:inset 0 0 0 1px #0002,0 8px 28px #0003}
 .motion-wheel:before{content:"";position:absolute;inset:20px;border-radius:50%;border:1px solid #ffffff88;box-shadow:0 0 0 1px #0002}
 .motion-wheel-center{position:absolute;left:50%;top:50%;width:68px;height:68px;transform:translate(-50%,-50%);border:3px solid #fff;border-radius:50%;background:hsl(38 68% 52%);box-shadow:0 2px 14px #0008}
 .motion-wheel-marker{position:absolute;left:50%;top:50%;width:15px;height:15px;border:2px solid #fff;border-radius:50%;box-shadow:0 1px 8px #0009;transform:translate(-50%,-50%);pointer-events:none}
@@ -471,7 +471,7 @@ body {
   <label class="motion-lab-slider"><span><span>Intensitate</span><output id="motionIntensityValue">100%</output></span><input id="motionIntensity" type="range" min="0" max="200" step="1" value="100" aria-label="Intensitatea schimbării culorilor, până la 200 la sută"></label>
   <div class="motion-lab-section-title">Cercul cromatic · poziții live</div>
   <div class="motion-wheel-wrap"><div id="motionWheel" class="motion-wheel" aria-label="Cerc cromatic cu pozițiile mapate în timp real"><div id="motionWheelCenter" class="motion-wheel-center"></div><i id="motionMarkerA" class="motion-wheel-marker a"></i><i id="motionMarkerB" class="motion-wheel-marker b"></i><i id="motionMarkerG" class="motion-wheel-marker g"></i></div></div>
-  <div class="motion-wheel-legend"><span><i style="background:#ff9d37"></i>Alpha</span><span><i style="background:#20d7b7"></i>Beta</span><span><i style="background:#4b9cff"></i>Gamma</span></div>
+  <div class="motion-wheel-legend"><span><i style="background:#ff9d37"></i><b id="motionLegendA">Alpha</b></span><span><i style="background:#20d7b7"></i><b id="motionLegendB">Beta</b></span><span><i style="background:#4b9cff"></i><b id="motionLegendG">Gamma</b></span></div>
   <div class="motion-lab-section-title">Mapare și intervale</div>
   <div id="motionMapList" class="motion-map-list">
     <div class="motion-map-row"><div class="motion-map-top"><strong>Alpha → Hue</strong><output id="motionValueA">Aștept senzorul…</output></div><div class="motion-map-range"><span>0°</span><span>360°</span></div><div class="motion-map-track"><i id="motionTrackA"></i></div></div>
@@ -1051,13 +1051,18 @@ if(!dataValid){$('birthform').querySelector('[type=submit]').disabled=true;$('er
     root.dataset.motionColors = 'active';
     const wheelCenter = document.getElementById('motionWheelCenter');
     if (wheelCenter) wheelCenter.style.background = 'hsl(' + hue.toFixed(1) + ' ' + saturation.toFixed(1) + '% ' + lightness.toFixed(1) + '%)';
-    placeMarker('motionMarkerA', alpha);
+    const markerA = document.getElementById('motionMarkerA');
+    placeMarker('motionMarkerA', alpha, hslMode ? 42 + saturation * 0.49 : 91);
     placeMarker('motionMarkerB', betaHue);
     placeMarker('motionMarkerG', gammaHue);
+    if (markerA) markerA.style.background = 'hsl(' + hue.toFixed(1) + ' ' + saturation.toFixed(1) + '% ' + lightness.toFixed(1) + '%)';
     const markerB = document.getElementById('motionMarkerB');
     const markerG = document.getElementById('motionMarkerG');
     if (markerB) markerB.style.display = hslMode ? 'none' : '';
     if (markerG) markerG.style.display = hslMode ? 'none' : '';
+    setText('motionLegendA', hslMode ? 'Hue · unghi' : 'Alpha');
+    setText('motionLegendB', hslMode ? 'Saturație · rază' : 'Beta');
+    setText('motionLegendG', hslMode ? 'Lightness · luminozitate' : 'Gamma');
     setText('motionValueA', latest.alpha.toFixed(1) + '° → Hue ' + hue.toFixed(1) + '°');
     setTrack('motionTrackA', alpha / 360 * 100);
     if (hslMode) {
