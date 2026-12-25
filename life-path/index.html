@@ -416,10 +416,18 @@ body {
   color: var(--ink);
 }
 
+
+/* Adjustable strength for device-driven palette changes. */
+.motion-intensity{display:flex;flex-direction:column;gap:1px;min-width:112px;margin:0 2px;color:var(--muted);font-size:10px;font-weight:700;line-height:1.2}
+.motion-intensity span{display:flex;justify-content:space-between;gap:8px;white-space:nowrap}
+.motion-intensity output{color:var(--accent);font-variant-numeric:tabular-nums}
+.motion-intensity input{width:112px;height:15px;margin:0;accent-color:var(--accent);cursor:pointer}
+@media(max-width:780px){.topinner{flex-wrap:wrap;padding:8px 0}.motion-intensity{min-width:92px}.motion-intensity input{width:92px}}
+@media(max-width:450px){.topinner{flex-wrap:nowrap;gap:7px}.brand{font-size:14px;white-space:nowrap}.brand-region{display:none}.navlinks{gap:8px}.motion-intensity{min-width:76px;font-size:9px}.motion-intensity input{width:76px}.theme-toggle{padding:5px}}
 </style>
 </head>
 <body>
-<header class="topbar"><div class="container topinner"><a class="brand" href="#sus"><b><svg class="path-logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 38 24 11l10 14 7-10 18 23M18 20l6 5 5-6M33 53c-12-5-15-11-8-16 5-4 14-4 15-10M45 55c-8-7-10-11-5-16 3-3 5-5 5-8" stroke="currentColor" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/></svg></b> LIFE PATH <span class="brand-region">/ România</span></a><nav class="navlinks"><a href="#calculator">Calculator</a><a id="navStats" class="hidden" href="#statistici">Statistici</a><a href="#surse" id="navSource">Sursa</a><button id="themeToggle" class="theme-toggle" type="button" aria-label="Activează tema întunecată" title="Activează tema întunecată"><svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.25"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.93 4.93l2.12 2.12m9.9 9.9 2.12 2.12M4.93 19.07l2.12-2.12m9.9-9.9 2.12-2.12"/></svg><svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 15.1A8.8 8.8 0 0 1 8.9 3.5 9 9 0 1 0 20.5 15.1Z"/></svg></button></nav></div></header>
+<header class="topbar"><div class="container topinner"><a class="brand" href="#sus"><b><svg class="path-logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 38 24 11l10 14 7-10 18 23M18 20l6 5 5-6M33 53c-12-5-15-11-8-16 5-4 14-4 15-10M45 55c-8-7-10-11-5-16 3-3 5-5 5-8" stroke="currentColor" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/></svg></b> LIFE PATH <span class="brand-region">/ România</span></a><nav class="navlinks"><a href="#calculator">Calculator</a><a id="navStats" class="hidden" href="#statistici">Statistici</a><a href="#surse" id="navSource">Sursa</a><button id="themeToggle" class="theme-toggle" type="button" aria-label="Activează tema întunecată" title="Activează tema întunecată"><svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.25"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.93 4.93l2.12 2.12m9.9 9.9 2.12 2.12M4.93 19.07l2.12-2.12m9.9-9.9 2.12-2.12"/></svg><svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 15.1A8.8 8.8 0 0 1 8.9 3.5 9 9 0 1 0 20.5 15.1Z"/></svg></button><label class="motion-intensity" for="motionIntensity"><span>Intensitate <output id="motionIntensityValue">100%</output></span><input id="motionIntensity" type="range" min="0" max="100" step="1" value="100" aria-label="Intensitatea schimbării culorilor" title="Intensitatea schimbării culorilor"></label></nav></div></header>
 <main id="sus">
 <section class="container hero"><h1>Calculează-ți propriul<br><em>Life Path</em> <svg class="path-logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 38 24 11l10 14 7-10 18 23M18 20l6 5 5-6M33 53c-12-5-15-11-8-16 5-4 14-4 15-10M45 55c-8-7-10-11-5-16 3-3 5-5 5-8" stroke="currentColor" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/></svg></h1><div class="datastamp hidden"><span class="chip">6.532.338 de nașteri</span><span class="chip">România, 1995–2025</span><span class="chip">Sursa: INS via Marius Comper</span></div></section>
 <section id="calculator" class="container"><div class="card calculator"><div class="cardhead"><div><h2>Data nașterii</h2></div></div><form id="birthform" autocomplete="off" novalidate><div class="date-selector"><div class="field"><label for="year" class="date-year">Anul</label><select id="year" required aria-describedby="error"></select></div><div class="field"><label for="month" class="date-month">Luna</label><select id="month" required aria-describedby="error"></select></div><div class="field day-field"><label for="dayButton" class="date-day">Ziua</label><button id="dayButton" class="date-button" type="button" aria-expanded="true" aria-controls="dayMenu"><span id="dayButtonLabel">Alege ziua</span><span aria-hidden="true">⌄</span></button><input id="day" type="hidden" value=""></div></div><div id="dayMenu" class="day-menu"><div class="day-menu-heading"><span id="calendarMonthYear"></span></div><div class="calendar-week" aria-hidden="true"><span>Lu</span><span>Ma</span><span>Mi</span><span>Jo</span><span>Vi</span><span>Sâ</span><span>Du</span></div><div id="calendarDays" class="calendar-days" role="group" aria-label="Zile disponibile"></div></div><div class="calculate-row" id="calculateRow" hidden><button class="btn journey-button" type="submit" id="calculate" disabled><svg class="path-logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 38 24 11l10 14 7-10 18 23M18 20l6 5 5-6M33 53c-12-5-15-11-8-16 5-4 14-4 15-10M45 55c-8-7-10-11-5-16 3-3 5-5 5-8" stroke="currentColor" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Calculează</span></button></div><p class="error" role="alert" id="error">Alege o dată de naștere validă.</p></form><div class="result" id="result" aria-live="polite"><div class="resultgrid"><div class="numbermedallion"><small>Numărul tău</small><div class="bignumber" id="big"></div><div class="alias" id="alias"></div></div><div class="resultdesc"><div class="resulttitle" id="resultdate"></div><h3 id="interpretTitle"></h3><p id="interpret"></p><div class="pathsteps" id="steps"></div><div class="micro" id="subline"></div><p id="exactBirthNote" class="exact-birth-note" hidden></p></div></div><div id="masterPanel" class="masterpanel hidden"></div><hr class="separator"><div class="two"><div class="method"><div class="smalltitle">Metoda directă · Master Numbers păstrate</div><div id="directTrail" class="sig"></div><div class="note" id="primaryNote"></div></div><div class="method"><div class="smalltitle">Componentele tale · <span class="date-day">zi</span> + <span class="date-month">lună</span> / <span class="date-year">an</span></div><div id="signature" class="sig"></div><div class="note" id="signatureNote"></div></div></div><details class="method more-methods"><summary>Alte trasee de calcul</summary><div class="notice" id="methodNotice"></div><div class="note" id="integerTrail"></div><div class="note" id="rawTrail"></div></details><div class="insight" id="birthInsight"></div><div class="personal-stats" id="personalStats"></div><div class="actions"><button type="button" class="btn secondary" id="share">Copiază rezultatul</button><button type="button" class="btn secondary" id="reset">Altă dată</button><button type="button" class="btn" id="showStats" aria-expanded="false" aria-controls="detailsStats">Explorează statisticile</button></div><textarea class="copy-fallback hidden" id="copyFallback" readonly aria-label="Rezultat pentru copiere manuală"></textarea></div></div></section>
@@ -908,52 +916,54 @@ for(const el of document.querySelectorAll('.chartlegend>span'))help(el,el.textCo
 $('export').onclick=()=>{let content='data,nascuti_vii\n'+rows.map(r=>`${r.y}-${String(r.m).padStart(2,'0')}-${String(r.d).padStart(2,'0')},${r.n}`).join('\n');let blob=new Blob([content],{type:'text/csv;charset=utf-8'});let url=URL.createObjectURL(blob);let a=document.createElement('a');a.href=url;a.download='ins_nascuti_vii_1995_2025.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 if(!dataValid){$('birthform').querySelector('[type=submit]').disabled=true;$('error').textContent='Datele statistice nu au trecut verificarea de integritate. Calculatorul este momentan indisponibil.';$('error').style.display='block';console.error('Integritatea setului INS a eșuat');}
 </script>
-<script id="device-color-motion">
+<script>
 (() => {
   const root = document.documentElement;
   if (!('DeviceOrientationEvent' in window)) return;
-
-  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const base = { alpha: 38, beta: 165, gamma: 218 };
   const wrap = v => ((v % 360) + 360) % 360;
-  let reference = null;
+  const mixHue = (from, to, amount) => wrap(from + (((to - from + 540) % 360) - 180) * amount);
+  let intensity = 1;
+  try {
+    const saved = Number(localStorage.getItem('life-path-color-intensity'));
+    if (Number.isFinite(saved) && saved >= 0 && saved <= 100) intensity = saved / 100;
+  } catch {}
+  const slider = document.getElementById('motionIntensity');
+  const output = document.getElementById('motionIntensityValue');
   let latest = null;
   let raf = 0;
-  const state = { alpha: 0, beta: 0, gamma: 0 };
-
   function paint() {
-    raf = 0;
     if (!latest) return;
-    const { alpha, beta, gamma } = latest;
-
-    // Each physical rotation axis drives a separate, full-strength hue channel.
-    const a = wrap(alpha * 1.0);
-    const b = wrap((beta + 180) * 1.0);
-    const g = wrap((gamma + 90) * 1.0);
-
-    root.style.setProperty('--motion-a', a.toFixed(1));
-    root.style.setProperty('--motion-b', b.toFixed(1));
-    root.style.setProperty('--motion-g', g.toFixed(1));
+    const values = { alpha: wrap(latest.alpha), beta: wrap(latest.beta + 180), gamma: wrap(latest.gamma + 90) };
+    root.style.setProperty('--motion-a', mixHue(base.alpha, values.alpha, intensity).toFixed(1));
+    root.style.setProperty('--motion-b', mixHue(base.beta, values.beta, intensity).toFixed(1));
+    root.style.setProperty('--motion-g', mixHue(base.gamma, values.gamma, intensity).toFixed(1));
     root.dataset.motionColors = 'active';
   }
-
+  function setIntensity(value) {
+    intensity = Math.max(0, Math.min(100, Number(value))) / 100;
+    if (output) output.value = Math.round(intensity * 100) + '%';
+    if (slider) slider.setAttribute('aria-valuetext', Math.round(intensity * 100) + ' la sută');
+    try { localStorage.setItem('life-path-color-intensity', String(Math.round(intensity * 100))); } catch {}
+    paint();
+  }
+  if (slider) {
+    slider.value = String(Math.round(intensity * 100));
+    slider.addEventListener('input', () => setIntensity(slider.value));
+    setIntensity(slider.value);
+  }
   function onOrientation(event) {
     if (event.alpha == null || event.beta == null || event.gamma == null) return;
     latest = { alpha: event.alpha, beta: event.beta, gamma: event.gamma };
-    if (!raf) raf = requestAnimationFrame(paint);
+    if (!raf) raf = requestAnimationFrame(() => { raf = 0; paint(); });
   }
-
   function start() {
     window.addEventListener('deviceorientation', onOrientation, true);
     window.addEventListener('deviceorientationabsolute', onOrientation, true);
   }
-
   if (typeof DeviceOrientationEvent.requestPermission === 'function') {
-    // iOS requires a user gesture. Start on the first ordinary interaction,
-    // without adding a visible button or asking the user to press a control.
     const request = () => {
-      DeviceOrientationEvent.requestPermission().then(permission => {
-        if (permission === 'granted') start();
-      }).catch(() => {});
+      DeviceOrientationEvent.requestPermission().then(permission => { if (permission === 'granted') start(); }).catch(() => {});
       window.removeEventListener('pointerdown', request, true);
       window.removeEventListener('touchstart', request, true);
       window.removeEventListener('keydown', request, true);
@@ -961,9 +971,7 @@ if(!dataValid){$('birthform').querySelector('[type=submit]').disabled=true;$('er
     window.addEventListener('pointerdown', request, true);
     window.addEventListener('touchstart', request, true);
     window.addEventListener('keydown', request, true);
-  } else {
-    start();
-  }
+  } else start();
 })();
 </script>
 </body></html>
