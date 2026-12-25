@@ -10,9 +10,11 @@
   const shortest = delta => ((delta + 540) % 360) - 180;
   const axes = ['alpha', 'beta', 'gamma'];
   const curves = ['linear', 'ease-in', 'ease-out', 'smooth'];
+  const mappingModes = ['linear', 'boomerang'];
+  const PRESET_SCHEMA_VERSION = 1;
 
   const defaults = Object.freeze({
-    alpha: Object.freeze({ min: 0, max: 360, offset: 0, intensity: 100, invert: false, curve: 'linear' }),
+    alpha: Object.freeze({ min: 0, max: 360, offset: 0, intensity: 100, invert: false, curve: 'linear', mode: 'linear' }),
     beta: Object.freeze({ min: -180, max: 180, offset: 0, intensity: 100, invert: false, curve: 'linear' }),
     gamma: Object.freeze({ min: -90, max: 90, offset: 0, intensity: 100, invert: false, curve: 'linear' })
   });
@@ -48,6 +50,7 @@
       target.offset = clamp(target.offset, -720, 720);
       target.invert = Boolean(source.invert);
       if (curves.includes(source.curve)) target.curve = source.curve;
+      if (mappingModes.includes(source.mode)) target.mode = source.mode;
     }
     return result;
   }
@@ -80,7 +83,8 @@
     const cfg = sanitizeSettings({ [axis]: settings || {} })[axis];
     const span = cfg.max - cfg.min;
     if (!(span > 0)) return 0;
-    const position = axisPosition(axis, rawValue, cfg);
+    let position = axisPosition(axis, rawValue, cfg);
+    if (cfg.mode === 'boomerang') position = 1 - Math.abs(2 * position - 1);
     let normalized;
 
     if (axis === 'alpha' && property === 'hue') {
@@ -106,6 +110,7 @@
     }
     if (edits && 'invert' in edits) candidate.invert = Boolean(edits.invert);
     if (edits && 'curve' in edits) candidate.curve = edits.curve;
+    if (edits && 'mode' in edits && mappingModes.includes(edits.mode)) candidate.mode = edits.mode;
     if (!(candidate.max > candidate.min)) return { valid: false, settings: { ...current } };
     return { valid: true, settings: candidate };
   }
@@ -159,5 +164,81 @@
     return totals;
   }
 
-  return { axes, curves, defaults, clamp, wrap, shortest, defaultSettings, sanitizeSettings, applyCurve, axisPosition, normalizeAxis, compose, updateAxisSettings, acceptOrientation, loadIntensities, swipeAction };
+
+  // Percent controls are deliberately unitless. Each effect declares its own
+  // native range, so the same 0..100 preset can drive degrees, pixels or factors.
+  const effectUnits = Object.freeze({
+    hue: { unit: 'deg', min: 0, max: 360 },
+    saturation: { unit: '%', min: 0, max: 100 },
+    lightness: { unit: '%', min: 0, max: 100 },
+    contrast: { unit: 'factor', min: 0, max: 3 },
+    brightness: { unit: 'factor', min: 0, max: 3 },
+    exposure: { unit: 'factor', min: 0, max: 3 },
+    gamma: { unit: 'factor', min: 0.2, max: 2.5 },
+    opacity: { unit: '%', min: 0, max: 100 },
+    grayscale: { unit: '%', min: 0, max: 100 },
+    sepia: { unit: '%', min: 0, max: 100 },
+    invert: { unit: '%', min: 0, max: 100 },
+    blur: { unit: 'px', min: 0, max: 18 },
+    scale: { unit: 'factor', min: 0.5, max: 1.5 },
+    rotation: { unit: 'deg', min: -180, max: 180 }
+  });
+
+  function mapPercent(position, minPercent, maxPercent, effect) {
+    const spec = effectUnits[effect];
+    if (!spec) throw new RangeError('Unknown effect: ' + effect);
+    const lo = clamp(Number(minPercent), 0, 100);
+    const hi = clamp(Number(maxPercent), 0, 100);
+    const p = clamp(Number(position), 0, 1);
+    const percent = lo + (hi - lo) * p;
+    return { value: spec.min + (percent / 100) * (spec.max - spec.min), unit: spec.unit, percent };
+  }
+
+  function defaultPreset(name = 'Untitled preset') {
+    return {
+      schemaVersion: PRESET_SCHEMA_VERSION,
+      name: String(name),
+      mappingMode: 'linear',
+      axes: Object.fromEntries(axes.map(axis => [axis, { enabled: true, ...defaults[axis] }])),
+      effects: Object.fromEntries(Object.keys(effectUnits).map(effect => [effect, { min: 0, max: 100 }])),
+      assignments: { alpha: 'hue', beta: 'saturation', gamma: 'lightness' },
+      globalIntensity: 100
+    };
+  }
+
+  function validatePreset(input) {
+    if (!input || typeof input !== 'object' || Array.isArray(input)) return { valid: false, errors: ['Presetul trebuie să fie un obiect JSON.'] };
+    const errors = [];
+    if (input.schemaVersion !== PRESET_SCHEMA_VERSION) errors.push('Versiune de schemă incompatibilă.');
+    if (!mappingModes.includes(input.mappingMode)) errors.push('Mod de mapare necunoscut.');
+    if (!input.axes || !input.effects || !input.assignments) errors.push('Lipsesc secțiuni obligatorii: axes, effects sau assignments.');
+    for (const effect of Object.keys(input.effects || {})) {
+      if (!effectUnits[effect]) errors.push('Efect necunoscut: ' + effect);
+      else {
+        const range = input.effects[effect];
+        if (!range || !Number.isFinite(Number(range.min)) || !Number.isFinite(Number(range.max)) ||
+            Number(range.min) < 0 || Number(range.min) > 100 || Number(range.max) < 0 || Number(range.max) > 100) {
+          errors.push('Interval procentual invalid pentru ' + effect + '.');
+        }
+      }
+    }
+    for (const axis of axes) if (input.axes && !input.axes[axis]) errors.push('Lipsește axa ' + axis + '.');
+    return { valid: errors.length === 0, errors };
+  }
+
+  function exportPreset(preset) {
+    const checked = validatePreset(preset);
+    if (!checked.valid) throw new TypeError(checked.errors.join(' '));
+    return JSON.stringify(preset, null, 2);
+  }
+
+  function importPreset(serialized) {
+    let parsed;
+    try { parsed = typeof serialized === 'string' ? JSON.parse(serialized) : serialized; }
+    catch { return { valid: false, errors: ['Fișierul nu conține JSON valid.'], preset: null }; }
+    const checked = validatePreset(parsed);
+    return checked.valid ? { ...checked, preset: parsed } : { ...checked, preset: null };
+  }
+
+  return { axes, curves, mappingModes, effectUnits, mapPercent, defaultPreset, validatePreset, exportPreset, importPreset, PRESET_SCHEMA_VERSION, defaults, clamp, wrap, shortest, defaultSettings, sanitizeSettings, applyCurve, axisPosition, normalizeAxis, compose, updateAxisSettings, acceptOrientation, loadIntensities, swipeAction };
 });
