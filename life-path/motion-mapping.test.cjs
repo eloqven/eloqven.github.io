@@ -156,3 +156,36 @@ const duplicateIds = ids.filter((value, index) => ids.indexOf(value) !== index);
 assert.deepEqual([...new Set(duplicateIds)], [], 'HTML element IDs must remain unique');
 for (const {body} of inlineScripts) new Function(body);
 console.log('motion-mapping tests: passed; inline script syntax: passed');
+
+{
+  const c = config();
+  c.mapping.alpha = 'contrast';
+  c.settings.alpha.mode = 'boomerang';
+  const at0 = Motion.normalizeAxis('alpha', 0, c.settings.alpha, 'contrast');
+  const at180 = Motion.normalizeAxis('alpha', 180, c.settings.alpha, 'contrast');
+  const at360 = Motion.normalizeAxis('alpha', 360, c.settings.alpha, 'contrast');
+  assert.equal(at0, -1, 'boomerang starts at minimum');
+  assert.equal(at180, 1, 'boomerang peaks at 180 degrees');
+  assert.equal(at360, -1, 'boomerang returns to the same minimum');
+  assert.ok(Math.abs(Motion.normalizeAxis('alpha', 90, c.settings.alpha, 'contrast')) < 1e-12);
+  assert.ok(Math.abs(Motion.normalizeAxis('alpha', 270, c.settings.alpha, 'contrast')) < 1e-12);
+}
+{
+  const blur = Motion.mapPercent(0.5, 20, 80, 'blur');
+  assert.deepEqual(blur, { value: 9, unit: 'px', percent: 50 });
+  const hue = Motion.mapPercent(1, 10, 90, 'hue');
+  assert.deepEqual(hue, { value: 324, unit: 'deg', percent: 90 });
+}
+{
+  const preset = Motion.defaultPreset('Real user case');
+  preset.mappingMode = 'boomerang';
+  preset.effects.blur = { min: 12, max: 75 };
+  const encoded = Motion.exportPreset(preset);
+  const decoded = Motion.importPreset(encoded);
+  assert.equal(decoded.valid, true);
+  assert.equal(decoded.preset.effects.blur.max, 75);
+  assert.equal(decoded.preset.mappingMode, 'boomerang');
+  assert.equal(Motion.importPreset('{broken').valid, false);
+  preset.effects.blur.max = 140;
+  assert.equal(Motion.validatePreset(preset).valid, false, 'out-of-range percentages are rejected');
+}
