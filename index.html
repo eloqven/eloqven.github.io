@@ -49,15 +49,14 @@
     .motion-button:hover{filter:brightness(1.08);transform:translateY(-1px)}
     .motion-button:focus-visible{outline:2px solid white;outline-offset:4px}
     .motion-status{font-size:12px;color:var(--aqua);letter-spacing:.04em}
-    body.motion-on{perspective:900px;perspective-origin:50% 45%;overflow-x:hidden}
-    body.motion-on main.wrap{transform:rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)) rotateZ(var(--tilt-z,0deg)) translate3d(var(--shift-x,0px),var(--shift-y,0px),var(--depth,0px));transform-style:preserve-3d;will-change:transform}
-    body.motion-on header{transform:translate3d(calc(var(--shift-x,0px)*-.35),calc(var(--shift-y,0px)*-.35),24px);will-change:transform}
-    body.motion-on .project{transform:translate3d(calc(var(--shift-x,0px)*-.12),calc(var(--shift-y,0px)*-.12),55px) rotateY(calc(var(--tilt-y,0deg)*-.18));transform-style:preserve-3d}
-    body.motion-on .intro{transform:translateZ(28px)}
-    body.motion-on footer{transform:translate3d(calc(var(--shift-x,0px)*-.2),calc(var(--shift-y,0px)*-.2),-18px)}
-    body.motion-on::before{content:"";position:fixed;inset:-12%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at calc(50% + var(--shift-x,0px)) calc(25% + var(--shift-y,0px)),#30476566,transparent 48%);transform:translateZ(-80px)}
+    :root{--hue-x:42;--hue-y:166;--hue-z:208}
+    h1 span,.eyebrow,.number,.symbol{color:hsl(var(--hue-x) 86% 73%)}
+    .tag,.project-bottom,.motion-status{color:hsl(var(--hue-y) 62% 72%)}
+    .project{border-color:hsl(var(--hue-z) 28% 34%)}
+    .project:hover{border-color:hsl(var(--hue-x) 55% 58%)}
+    .symbol{border-color:hsl(var(--hue-x) 45% 42%);background:hsl(var(--hue-x) 75% 60% / .08)}
+    body.touch-color-on{--accent:hsl(var(--hue-x) 86% 73%);--aqua:hsl(var(--hue-y) 62% 72%)}
     @media(max-width:560px){.motion-controls{align-items:flex-start}.motion-status{width:100%}}
-
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
   </style>
 </head>
@@ -107,57 +106,79 @@
   const button=document.getElementById('motionStart');
   const status=document.getElementById('motionStatus');
   if(!button||!status)return;
-  let active=false,baseline=null,last={alpha:0,beta:0,gamma:0};
   const root=document.documentElement;
-  const wrap=(v)=>((v+540)%360)-180;
-  const set=(name,value)=>root.style.setProperty(name,value.toFixed(2)+'deg');
-  function render(e){
+  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+  const wrap=v=>((v%360)+360)%360;
+  let active=false,origin=null,lastPinch=null;
+  let hues={x:42,y:166,z:208};
+  function paint(){
+    root.style.setProperty('--hue-x',String(Math.round(hues.x)));
+    root.style.setProperty('--hue-y',String(Math.round(hues.y)));
+    root.style.setProperty('--hue-z',String(Math.round(hues.z)));
+    document.body.classList.toggle('touch-color-on',active);
+    status.textContent=active
+      ? 'TOUCH ACTIV · HUE 1 '+Math.round(hues.x)+'° · HUE 2 '+Math.round(hues.y)+'° · HUE 3 '+Math.round(hues.z)+'°'
+      : 'Atinge „Activează culorile” și glisează pe ecran.';
+  }
+  function distance(touches){
+    const dx=touches[0].clientX-touches[1].clientX;
+    const dy=touches[0].clientY-touches[1].clientY;
+    return Math.hypot(dx,dy);
+  }
+  function onStart(e){
     if(!active)return;
-    const a=Number(e.alpha),b=Number(e.beta),g=Number(e.gamma);
-    if(!Number.isFinite(a)||!Number.isFinite(b)||!Number.isFinite(g))return;
-    if(!baseline){baseline={alpha:a,beta:b,gamma:g};}
-    const da=wrap(a-baseline.alpha),db=wrap(b-baseline.beta),dg=wrap(g-baseline.gamma);
-    last={alpha:da,beta:db,gamma:dg};
-    const clamp=(v,n)=>Math.max(-n,Math.min(n,v));
-    const z=clamp(da,90)*0.72;
-    const x=clamp(db,90)*0.62;
-    const y=clamp(dg,90)*0.72;
-    set('--tilt-x',-x);set('--tilt-y',y);set('--tilt-z',z);
-    root.style.setProperty('--shift-x',(y*2.1).toFixed(1)+'px');
-    root.style.setProperty('--shift-y',(x*2.1).toFixed(1)+'px');
-    root.style.setProperty('--depth',(Math.min(90,Math.abs(x)+Math.abs(y))*0.55).toFixed(1)+'px');
-    status.textContent='CONTROL ACTIV · X '+Math.round(x)+'° · Y '+Math.round(y)+'° · Z '+Math.round(z)+'°';
-  }
-  function stop(){
-    active=false;baseline=null;window.removeEventListener('deviceorientation',render,true);
-    document.body.classList.remove('motion-on');
-    ['--tilt-x','--tilt-y','--tilt-z','--shift-x','--shift-y','--depth'].forEach(k=>root.style.removeProperty(k));
-    button.textContent='Activează controlul telefonului ↗';
-    status.textContent='Mișcarea telefonului este dezactivată.';
-  }
-  async function start(){
-    if(!('DeviceOrientationEvent' in window)){
-      status.textContent='Browserul nu oferă acces la senzorul de orientare.';
-      return;
+    if(e.touches.length===1){
+      origin={x:e.touches[0].clientX,y:e.touches[0].clientY,hx:hues.x,hy:hues.y};
+    }else if(e.touches.length>=2){
+      lastPinch=distance(e.touches);
     }
-    try{
-      if(typeof DeviceOrientationEvent.requestPermission==='function'){
-        const permission=await DeviceOrientationEvent.requestPermission();
-        if(permission!=='granted'){status.textContent='Accesul la senzor a fost refuzat.';return;}
-      }
-      active=true;baseline=null;document.body.classList.add('motion-on');
-      window.addEventListener('deviceorientation',render,true);
-      button.textContent='Resetează poziția de referință';
-      status.textContent='Mișcă telefonul. Poziția curentă este centrul de referință.';
-    }catch(error){
-      status.textContent='Nu am putut activa senzorul. Verifică permisiunea browserului.';
+  }
+  function onMove(e){
+    if(!active)return;
+    if(e.touches.length===1&&origin){
+      const t=e.touches[0];
+      hues.x=wrap(origin.hx+(t.clientX-origin.x)*1.15);
+      hues.y=wrap(origin.hy-(t.clientY-origin.y)*1.15);
+      paint();
+    }else if(e.touches.length>=2){
+      const d=distance(e.touches);
+      if(lastPinch!==null)hues.z=wrap(hues.z+(d-lastPinch)*1.4);
+      lastPinch=d;
+      paint();
     }
+  }
+  function onEnd(e){
+    if(e.touches.length===0){origin=null;lastPinch=null;}
+    else if(e.touches.length===1){
+      const t=e.touches[0];
+      origin={x:t.clientX,y:t.clientY,hx:hues.x,hy:hues.y};
+      lastPinch=null;
+    }
+  }
+  function enable(){
+    active=true;
+    button.textContent='Resetează culorile';
+    document.addEventListener('touchstart',onStart,{passive:true});
+    document.addEventListener('touchmove',onMove,{passive:true});
+    document.addEventListener('touchend',onEnd,{passive:true});
+    document.addEventListener('touchcancel',onEnd,{passive:true});
+    paint();
+  }
+  function reset(){
+    hues={x:42,y:166,z:208};
+    paint();
   }
   button.addEventListener('click',()=>{
-    if(!active){start();return;}
-    baseline=null;status.textContent='Poziție recalibrată. Mișcă telefonul în cele trei axe.';
+    if(!active){enable();return;}
+    reset();
   });
-  window.addEventListener('pagehide',stop);
+  paint();
+  window.addEventListener('pagehide',()=>{
+    document.removeEventListener('touchstart',onStart);
+    document.removeEventListener('touchmove',onMove);
+    document.removeEventListener('touchend',onEnd);
+    document.removeEventListener('touchcancel',onEnd);
+  });
 })();
 </script>
 </body>
