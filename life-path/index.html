@@ -344,26 +344,28 @@ button.context-info{box-sizing:border-box;min-width:0;min-height:0;max-width:non
   --motion-a: 38;
   --motion-b: 165;
   --motion-g: 218;
-  --bg: hsl(var(--motion-g) 48% 8%);
-  --panel: hsl(var(--motion-g) 42% 13%);
-  --card: hsl(var(--motion-g) 40% 17%);
-  --stroke: hsl(var(--motion-b) 28% 34%);
-  --ink: hsl(var(--motion-a) 22% 96%);
-  --muted: hsl(var(--motion-a) 15% 76%);
-  --sub: hsl(var(--motion-b) 18% 65%);
-  --accent: hsl(var(--motion-a) 88% 70%);
-  --aqua: hsl(var(--motion-b) 65% 65%);
-  --coral: hsl(var(--motion-g) 82% 72%);
-  --date-day: hsl(var(--motion-b) 65% 65%);
-  --date-month: hsl(var(--motion-g) 82% 72%);
-  --date-year: hsl(var(--motion-a) 88% 70%);
+  --motion-s: 50%;
+  --motion-l: 50%;
+  --bg: hsl(var(--motion-g) clamp(0%, calc(48% + var(--motion-s) - 50%), 100%) clamp(4%, calc(8% + var(--motion-l) - 50%), 96%));
+  --panel: hsl(var(--motion-g) clamp(0%, calc(42% + var(--motion-s) - 50%), 100%) clamp(4%, calc(13% + var(--motion-l) - 50%), 96%));
+  --card: hsl(var(--motion-g) clamp(0%, calc(40% + var(--motion-s) - 50%), 100%) clamp(4%, calc(17% + var(--motion-l) - 50%), 96%));
+  --stroke: hsl(var(--motion-b) clamp(0%, calc(28% + var(--motion-s) - 50%), 100%) clamp(4%, calc(34% + var(--motion-l) - 50%), 96%));
+  --ink: hsl(var(--motion-a) clamp(0%, calc(22% + var(--motion-s) - 50%), 100%) clamp(4%, calc(96% + var(--motion-l) - 50%), 96%));
+  --muted: hsl(var(--motion-a) clamp(0%, calc(15% + var(--motion-s) - 50%), 100%) clamp(4%, calc(76% + var(--motion-l) - 50%), 96%));
+  --sub: hsl(var(--motion-b) clamp(0%, calc(18% + var(--motion-s) - 50%), 100%) clamp(4%, calc(65% + var(--motion-l) - 50%), 96%));
+  --accent: hsl(var(--motion-a) clamp(0%, calc(88% + var(--motion-s) - 50%), 100%) clamp(4%, calc(70% + var(--motion-l) - 50%), 96%));
+  --aqua: hsl(var(--motion-b) clamp(0%, calc(65% + var(--motion-s) - 50%), 100%) clamp(4%, calc(65% + var(--motion-l) - 50%), 96%));
+  --coral: hsl(var(--motion-g) clamp(0%, calc(82% + var(--motion-s) - 50%), 100%) clamp(4%, calc(72% + var(--motion-l) - 50%), 96%));
+  --date-day: hsl(var(--motion-b) clamp(0%, calc(65% + var(--motion-s) - 50%), 100%) clamp(4%, calc(65% + var(--motion-l) - 50%), 96%));
+  --date-month: hsl(var(--motion-g) clamp(0%, calc(82% + var(--motion-s) - 50%), 100%) clamp(4%, calc(72% + var(--motion-l) - 50%), 96%));
+  --date-year: hsl(var(--motion-a) clamp(0%, calc(88% + var(--motion-s) - 50%), 100%) clamp(4%, calc(70% + var(--motion-l) - 50%), 96%));
   transition: color .18s linear;
 }
 body {
   background:
-    radial-gradient(ellipse 80% 42% at 50% 0%, hsl(var(--motion-a) 60% 28% / .75), transparent 72%),
-    radial-gradient(ellipse 70% 60% at 100% 100%, hsl(var(--motion-b) 65% 24% / .6), transparent 70%),
-    linear-gradient(125deg, hsl(var(--motion-g) 55% 8%), hsl(var(--motion-a) 38% 13%) 48%, hsl(var(--motion-b) 48% 10%));
+    radial-gradient(ellipse 80% 42% at 50% 0%, hsl(var(--motion-a) clamp(0%, calc(60% + var(--motion-s) - 50%), 100%) clamp(4%, calc(28% + var(--motion-l) - 50%), 96%) / .75), transparent 72%),
+    radial-gradient(ellipse 70% 60% at 100% 100%, hsl(var(--motion-b) clamp(0%, calc(65% + var(--motion-s) - 50%), 100%) clamp(4%, calc(24% + var(--motion-l) - 50%), 96%) / .6), transparent 70%),
+    linear-gradient(125deg, hsl(var(--motion-g) clamp(0%, calc(55% + var(--motion-s) - 50%), 100%) clamp(4%, calc(8% + var(--motion-l) - 50%), 96%)), hsl(var(--motion-a) clamp(0%, calc(38% + var(--motion-s) - 50%), 100%) clamp(4%, calc(13% + var(--motion-l) - 50%), 96%)) 48%, hsl(var(--motion-b) clamp(0%, calc(48% + var(--motion-s) - 50%), 100%) clamp(4%, calc(10% + var(--motion-l) - 50%), 96%)));
   background-attachment: fixed;
   transition: background .22s linear, color .22s linear;
 }
@@ -374,40 +376,40 @@ body {
   transition: background-color .22s linear, border-color .22s linear, color .22s linear;
 }
 :root[data-motion-colors="active"] .topbar {
-  background: hsl(var(--motion-g) 45% 8% / .9);
-  border-color: hsl(var(--motion-b) 35% 45%);
+  background: hsl(var(--motion-g) clamp(0%, calc(45% + var(--motion-s) - 50%), 100%) clamp(4%, calc(8% + var(--motion-l) - 50%), 96%) / .9);
+  border-color: hsl(var(--motion-b) clamp(0%, calc(35% + var(--motion-s) - 50%), 100%) clamp(4%, calc(45% + var(--motion-l) - 50%), 96%));
 }
 :root[data-motion-colors="active"] .card {
   background: linear-gradient(145deg,
-    hsl(var(--motion-a) 48% 21%),
-    hsl(var(--motion-b) 40% 13%) 52%,
-    hsl(var(--motion-g) 42% 11%));
-  border-color: hsl(var(--motion-b) 42% 48%);
+    hsl(var(--motion-a) clamp(0%, calc(48% + var(--motion-s) - 50%), 100%) clamp(4%, calc(21% + var(--motion-l) - 50%), 96%)),
+    hsl(var(--motion-b) clamp(0%, calc(40% + var(--motion-s) - 50%), 100%) clamp(4%, calc(13% + var(--motion-l) - 50%), 96%)) 52%,
+    hsl(var(--motion-g) clamp(0%, calc(42% + var(--motion-s) - 50%), 100%) clamp(4%, calc(11% + var(--motion-l) - 50%), 96%)));
+  border-color: hsl(var(--motion-b) clamp(0%, calc(42% + var(--motion-s) - 50%), 100%) clamp(4%, calc(48% + var(--motion-l) - 50%), 96%));
 }
 :root[data-motion-colors="active"] .statbox,
 :root[data-motion-colors="active"] .sourcebox,
 :root[data-motion-colors="active"] .method,
 :root[data-motion-colors="active"] .year-table-panel,
 :root[data-motion-colors="active"] .year-plot-panel {
-  background: hsl(var(--motion-g) 42% 14%);
-  border-color: hsl(var(--motion-b) 35% 42%);
+  background: hsl(var(--motion-g) clamp(0%, calc(42% + var(--motion-s) - 50%), 100%) clamp(4%, calc(14% + var(--motion-l) - 50%), 96%));
+  border-color: hsl(var(--motion-b) clamp(0%, calc(35% + var(--motion-s) - 50%), 100%) clamp(4%, calc(42% + var(--motion-l) - 50%), 96%));
 }
 :root[data-motion-colors="active"] .btn:not(.secondary) {
-  background: hsl(var(--motion-a) 88% 72%);
-  border-color: hsl(var(--motion-a) 65% 55%);
-  color: hsl(var(--motion-g) 55% 10%);
+  background: hsl(var(--motion-a) clamp(0%, calc(88% + var(--motion-s) - 50%), 100%) clamp(4%, calc(72% + var(--motion-l) - 50%), 96%));
+  border-color: hsl(var(--motion-a) clamp(0%, calc(65% + var(--motion-s) - 50%), 100%) clamp(4%, calc(55% + var(--motion-l) - 50%), 96%));
+  color: hsl(var(--motion-g) clamp(0%, calc(55% + var(--motion-s) - 50%), 100%) clamp(4%, calc(10% + var(--motion-l) - 50%), 96%));
 }
 :root[data-motion-colors="active"] .barfill,
 :root[data-motion-colors="active"] .daycol .rect {
   background: linear-gradient(90deg,
-    hsl(var(--motion-b) 65% 58%),
-    hsl(var(--motion-a) 85% 72%));
+    hsl(var(--motion-b) clamp(0%, calc(65% + var(--motion-s) - 50%), 100%) clamp(4%, calc(58% + var(--motion-l) - 50%), 96%)),
+    hsl(var(--motion-a) clamp(0%, calc(85% + var(--motion-s) - 50%), 100%) clamp(4%, calc(72% + var(--motion-l) - 50%), 96%)));
 }
 :root[data-motion-colors="active"] .numbermedallion {
   background: radial-gradient(circle at 50% 35%,
-    hsl(var(--motion-a) 75% 48% / .45), transparent 72%),
-    hsl(var(--motion-g) 42% 17%);
-  border-color: hsl(var(--motion-a) 65% 65%);
+    hsl(var(--motion-a) clamp(0%, calc(75% + var(--motion-s) - 50%), 100%) clamp(4%, calc(48% + var(--motion-l) - 50%), 96%) / .45), transparent 72%),
+    hsl(var(--motion-g) clamp(0%, calc(42% + var(--motion-s) - 50%), 100%) clamp(4%, calc(17% + var(--motion-l) - 50%), 96%));
+  border-color: hsl(var(--motion-a) clamp(0%, calc(65% + var(--motion-s) - 50%), 100%) clamp(4%, calc(65% + var(--motion-l) - 50%), 96%));
 }
 :root:not([data-theme="dark"])[data-motion-colors="active"] {
   color-scheme: dark;
@@ -424,10 +426,60 @@ body {
 .motion-intensity input{width:112px;height:15px;margin:0;accent-color:var(--accent);cursor:pointer}
 @media(max-width:780px){.topinner{flex-wrap:wrap;padding:8px 0}.motion-intensity{min-width:92px}.motion-intensity input{width:92px}}
 @media(max-width:450px){.topinner{flex-wrap:nowrap;gap:7px}.brand{font-size:14px;white-space:nowrap}.brand-region{display:none}.navlinks{gap:8px}.motion-intensity{min-width:76px;font-size:9px}.motion-intensity input{width:76px}.theme-toggle{padding:5px}}
+
+/* Private motion lab: opened only by a right-to-left edge swipe. */
+.motion-lab{position:fixed;z-index:10000;inset:0 0 0 auto;width:min(390px,94vw);height:100dvh;overflow-y:auto;padding:20px 18px 28px;background:var(--panel);color:var(--ink);border-left:1px solid var(--stroke);box-shadow:-18px 0 60px #0007;transform:translateX(105%);visibility:hidden;transition:transform .24s ease,visibility .24s;overscroll-behavior:contain}
+.motion-lab.open{transform:translateX(0);visibility:visible}
+.motion-lab-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.motion-lab-head h2{font-size:17px;margin:0}
+.motion-lab-close{border:1px solid var(--stroke);background:var(--card);color:var(--ink);border-radius:9px;padding:7px 11px;font-size:18px;line-height:1}
+.motion-lab-intro{font-size:12px;color:var(--muted);line-height:1.5;margin:0 0 16px}
+.motion-lab-mode{display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px solid var(--stroke);border-radius:12px;background:var(--card);font-size:12px;line-height:1.45;margin-bottom:14px}
+.motion-lab-mode input{width:18px;height:18px;flex:none;margin:1px 0 0;accent-color:var(--accent)}
+.motion-lab-slider{display:block;padding:12px;border:1px solid var(--stroke);border-radius:12px;background:var(--card);margin-bottom:16px}
+.motion-lab-slider>span{display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:8px}
+.motion-lab-slider output{color:var(--accent);font-variant-numeric:tabular-nums}
+.motion-lab-slider input{width:100%;accent-color:var(--accent)}
+.motion-lab-section-title{font-size:12px;font-weight:750;margin:16px 0 10px}
+.motion-wheel-wrap{display:grid;place-items:center;padding:8px 0 12px}
+.motion-wheel{position:relative;width:208px;height:208px;border-radius:50%;background:conic-gradient(#ff3434,#ffdb35,#72e34c,#29d8c5,#348bff,#a64dff,#f13bb8,#ff3434);border:1px solid #ffffff55;box-shadow:inset 0 0 0 1px #0002,0 8px 28px #0003}
+.motion-wheel:before{content:"";position:absolute;inset:20px;border-radius:50%;border:1px solid #ffffff88;box-shadow:0 0 0 1px #0002}
+.motion-wheel-center{position:absolute;left:50%;top:50%;width:68px;height:68px;transform:translate(-50%,-50%);border:3px solid #fff;border-radius:50%;background:hsl(38 68% 52%);box-shadow:0 2px 14px #0008}
+.motion-wheel-marker{position:absolute;left:50%;top:50%;width:15px;height:15px;border:2px solid #fff;border-radius:50%;box-shadow:0 1px 8px #0009;transform:translate(-50%,-50%);pointer-events:none}
+.motion-wheel-marker.a{background:#ff9d37}.motion-wheel-marker.b{background:#20d7b7}.motion-wheel-marker.g{background:#4b9cff}
+.motion-wheel-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;font-size:11px;color:var(--muted)}
+.motion-wheel-legend span{display:inline-flex;align-items:center;gap:5px}
+.motion-wheel-legend i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.motion-map-list{display:grid;gap:9px}
+.motion-map-row{padding:10px 11px;border:1px solid var(--stroke);border-radius:11px;background:var(--card)}
+.motion-map-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:12px}
+.motion-map-top strong{font-size:12px}
+.motion-map-top output{font-variant-numeric:tabular-nums;color:var(--accent);font-weight:750}
+.motion-map-range{display:flex;justify-content:space-between;gap:8px;margin-top:5px;font-size:10px;color:var(--muted)}
+.motion-map-track{height:7px;margin-top:7px;border-radius:10px;background:linear-gradient(90deg,#ffffff22,#ffffff66);position:relative;overflow:visible}
+.motion-map-track i{position:absolute;top:50%;left:0;width:11px;height:11px;border:2px solid var(--panel);border-radius:50%;background:var(--ink);transform:translate(-50%,-50%);box-shadow:0 0 0 1px var(--ink)}
+.motion-lab-note{font-size:10px;line-height:1.5;color:var(--muted);margin:12px 1px 0}
+@media(prefers-reduced-motion:reduce){.motion-lab{transition:none}}
 </style>
 </head>
 <body>
-<header class="topbar"><div class="container topinner"><a class="brand" href="#sus"><b><svg class="path-logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 38 24 11l10 14 7-10 18 23M18 20l6 5 5-6M33 53c-12-5-15-11-8-16 5-4 14-4 15-10M45 55c-8-7-10-11-5-16 3-3 5-5 5-8" stroke="currentColor" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/></svg></b> LIFE PATH <span class="brand-region">/ România</span></a><nav class="navlinks"><a href="#calculator">Calculator</a><a id="navStats" class="hidden" href="#statistici">Statistici</a><a href="#surse" id="navSource">Sursa</a><button id="themeToggle" class="theme-toggle" type="button" aria-label="Activează tema întunecată" title="Activează tema întunecată"><svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.25"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.93 4.93l2.12 2.12m9.9 9.9 2.12 2.12M4.93 19.07l2.12-2.12m9.9-9.9 2.12-2.12"/></svg><svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 15.1A8.8 8.8 0 0 1 8.9 3.5 9 9 0 1 0 20.5 15.1Z"/></svg></button><label class="motion-intensity" for="motionIntensity"><span>Intensitate <output id="motionIntensityValue">100%</output></span><input id="motionIntensity" type="range" min="0" max="100" step="1" value="100" aria-label="Intensitatea schimbării culorilor" title="Intensitatea schimbării culorilor"></label></nav></div></header>
+<header class="topbar"><div class="container topinner"><a class="brand" href="#sus"><b><svg class="path-logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 38 24 11l10 14 7-10 18 23M18 20l6 5 5-6M33 53c-12-5-15-11-8-16 5-4 14-4 15-10M45 55c-8-7-10-11-5-16 3-3 5-5 5-8" stroke="currentColor" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/></svg></b> LIFE PATH <span class="brand-region">/ România</span></a><nav class="navlinks"><a href="#calculator">Calculator</a><a id="navStats" class="hidden" href="#statistici">Statistici</a><a href="#surse" id="navSource">Sursa</a><button id="themeToggle" class="theme-toggle" type="button" aria-label="Activează tema întunecată" title="Activează tema întunecată"><svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.25"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.93 4.93l2.12 2.12m9.9 9.9 2.12 2.12M4.93 19.07l2.12-2.12m9.9-9.9 2.12-2.12"/></svg><svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 15.1A8.8 8.8 0 0 1 8.9 3.5 9 9 0 1 0 20.5 15.1Z"/></svg></button></nav></div></header>
+<aside id="motionLab" class="motion-lab" role="dialog" aria-label="Panou secret de mapare a mișcării" aria-hidden="true">
+  <div class="motion-lab-head"><h2>Motion lab</h2><button id="motionLabClose" class="motion-lab-close" type="button" aria-label="Închide panoul">×</button></div>
+  <p class="motion-lab-intro">Maparea senzorilor telefonului în paleta paginii, în timp real.</p>
+  <label class="motion-lab-mode"><input id="motionHslMode" type="checkbox"><span><strong>Mapare HSL separată</strong><br>Alpha → Hue · Beta → Saturation · Gamma → Lightness</span></label>
+  <label class="motion-lab-slider"><span><span>Intensitate</span><output id="motionIntensityValue">100%</output></span><input id="motionIntensity" type="range" min="0" max="200" step="1" value="100" aria-label="Intensitatea schimbării culorilor, până la 200 la sută"></label>
+  <div class="motion-lab-section-title">Cercul cromatic · poziții live</div>
+  <div class="motion-wheel-wrap"><div id="motionWheel" class="motion-wheel" aria-label="Cerc cromatic cu pozițiile mapate în timp real"><div id="motionWheelCenter" class="motion-wheel-center"></div><i id="motionMarkerA" class="motion-wheel-marker a"></i><i id="motionMarkerB" class="motion-wheel-marker b"></i><i id="motionMarkerG" class="motion-wheel-marker g"></i></div></div>
+  <div class="motion-wheel-legend"><span><i style="background:#ff9d37"></i>Alpha</span><span><i style="background:#20d7b7"></i>Beta</span><span><i style="background:#4b9cff"></i>Gamma</span></div>
+  <div class="motion-lab-section-title">Mapare și intervale</div>
+  <div id="motionMapList" class="motion-map-list">
+    <div class="motion-map-row"><div class="motion-map-top"><strong>Alpha → Hue</strong><output id="motionValueA">Aștept senzorul…</output></div><div class="motion-map-range"><span>0°</span><span>360°</span></div><div class="motion-map-track"><i id="motionTrackA"></i></div></div>
+    <div class="motion-map-row"><div class="motion-map-top"><strong id="motionLabelB">Beta → Hue</strong><output id="motionValueB">Aștept senzorul…</output></div><div class="motion-map-range"><span id="motionRangeB0">−180°</span><span id="motionRangeB1">+180°</span></div><div class="motion-map-track"><i id="motionTrackB"></i></div></div>
+    <div class="motion-map-row"><div class="motion-map-top"><strong id="motionLabelG">Gamma → Hue</strong><output id="motionValueG">Aștept senzorul…</output></div><div class="motion-map-range"><span id="motionRangeG0">−90°</span><span id="motionRangeG1">+90°</span></div><div class="motion-map-track"><i id="motionTrackG"></i></div></div>
+  </div>
+  <p class="motion-lab-note">Intervalele arată domeniul senzorului și domeniul cromatic folosit. Intensitatea amplifică deplasarea față de valoarea neutră; peste 100%, efectul poate depăși amplitudinea standard.</p>
+</aside>
 <main id="sus">
 <section class="container hero"><h1>Calculează-ți propriul<br><em>Life Path</em> <svg class="path-logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 38 24 11l10 14 7-10 18 23M18 20l6 5 5-6M33 53c-12-5-15-11-8-16 5-4 14-4 15-10M45 55c-8-7-10-11-5-16 3-3 5-5 5-8" stroke="currentColor" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/></svg></h1><div class="datastamp hidden"><span class="chip">6.532.338 de nașteri</span><span class="chip">România, 1995–2025</span><span class="chip">Sursa: INS via Marius Comper</span></div></section>
 <section id="calculator" class="container"><div class="card calculator"><div class="cardhead"><div><h2>Data nașterii</h2></div></div><form id="birthform" autocomplete="off" novalidate><div class="date-selector"><div class="field"><label for="year" class="date-year">Anul</label><select id="year" required aria-describedby="error"></select></div><div class="field"><label for="month" class="date-month">Luna</label><select id="month" required aria-describedby="error"></select></div><div class="field day-field"><label for="dayButton" class="date-day">Ziua</label><button id="dayButton" class="date-button" type="button" aria-expanded="true" aria-controls="dayMenu"><span id="dayButtonLabel">Alege ziua</span><span aria-hidden="true">⌄</span></button><input id="day" type="hidden" value=""></div></div><div id="dayMenu" class="day-menu"><div class="day-menu-heading"><span id="calendarMonthYear"></span></div><div class="calendar-week" aria-hidden="true"><span>Lu</span><span>Ma</span><span>Mi</span><span>Jo</span><span>Vi</span><span>Sâ</span><span>Du</span></div><div id="calendarDays" class="calendar-days" role="group" aria-label="Zile disponibile"></div></div><div class="calculate-row" id="calculateRow" hidden><button class="btn journey-button" type="submit" id="calculate" disabled><svg class="path-logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 38 24 11l10 14 7-10 18 23M18 20l6 5 5-6M33 53c-12-5-15-11-8-16 5-4 14-4 15-10M45 55c-8-7-10-11-5-16 3-3 5-5 5-8" stroke="currentColor" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Calculează</span></button></div><p class="error" role="alert" id="error">Alege o dată de naștere validă.</p></form><div class="result" id="result" aria-live="polite"><div class="resultgrid"><div class="numbermedallion"><small>Numărul tău</small><div class="bignumber" id="big"></div><div class="alias" id="alias"></div></div><div class="resultdesc"><div class="resulttitle" id="resultdate"></div><h3 id="interpretTitle"></h3><p id="interpret"></p><div class="pathsteps" id="steps"></div><div class="micro" id="subline"></div><p id="exactBirthNote" class="exact-birth-note" hidden></p></div></div><div id="masterPanel" class="masterpanel hidden"></div><hr class="separator"><div class="two"><div class="method"><div class="smalltitle">Metoda directă · Master Numbers păstrate</div><div id="directTrail" class="sig"></div><div class="note" id="primaryNote"></div></div><div class="method"><div class="smalltitle">Componentele tale · <span class="date-day">zi</span> + <span class="date-month">lună</span> / <span class="date-year">an</span></div><div id="signature" class="sig"></div><div class="note" id="signatureNote"></div></div></div><details class="method more-methods"><summary>Alte trasee de calcul</summary><div class="notice" id="methodNotice"></div><div class="note" id="integerTrail"></div><div class="note" id="rawTrail"></div></details><div class="insight" id="birthInsight"></div><div class="personal-stats" id="personalStats"></div><div class="actions"><button type="button" class="btn secondary" id="share">Copiază rezultatul</button><button type="button" class="btn secondary" id="reset">Altă dată</button><button type="button" class="btn" id="showStats" aria-expanded="false" aria-controls="detailsStats">Explorează statisticile</button></div><textarea class="copy-fallback hidden" id="copyFallback" readonly aria-label="Rezultat pentru copiere manuală"></textarea></div></div></section>
@@ -919,38 +971,148 @@ if(!dataValid){$('birthform').querySelector('[type=submit]').disabled=true;$('er
 <script>
 (() => {
   const root = document.documentElement;
-  if (!('DeviceOrientationEvent' in window)) return;
-  const base = { alpha: 38, beta: 165, gamma: 218 };
-  const wrap = v => ((v % 360) + 360) % 360;
-  const mixHue = (from, to, amount) => wrap(from + (((to - from + 540) % 360) - 180) * amount);
-  let intensity = 1;
-  try {
-    const saved = Number(localStorage.getItem('life-path-color-intensity'));
-    if (Number.isFinite(saved) && saved >= 0 && saved <= 100) intensity = saved / 100;
-  } catch {}
+  const lab = document.getElementById('motionLab');
+  const closeButton = document.getElementById('motionLabClose');
   const slider = document.getElementById('motionIntensity');
   const output = document.getElementById('motionIntensityValue');
+  const modeToggle = document.getElementById('motionHslMode');
+  const base = { alpha: 38, beta: 165, gamma: 218 };
+  const wrap = v => ((v % 360) + 360) % 360;
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const mixHue = (from, to, amount) => wrap(from + (((to - from + 540) % 360) - 180) * amount);
+  let intensity = 1;
+  let hslMode = false;
+  try {
+    const saved = Number(localStorage.getItem('life-path-color-intensity'));
+    if (Number.isFinite(saved) && saved >= 0 && saved <= 200) intensity = saved / 100;
+    hslMode = localStorage.getItem('life-path-hsl-mode') === 'true';
+  } catch {}
+  if (modeToggle) modeToggle.checked = hslMode;
   let latest = null;
   let raf = 0;
-  function paint() {
-    if (!latest) return;
-    const values = { alpha: wrap(latest.alpha), beta: wrap(latest.beta + 180), gamma: wrap(latest.gamma + 90) };
-    root.style.setProperty('--motion-a', mixHue(base.alpha, values.alpha, intensity).toFixed(1));
-    root.style.setProperty('--motion-b', mixHue(base.beta, values.beta, intensity).toFixed(1));
-    root.style.setProperty('--motion-g', mixHue(base.gamma, values.gamma, intensity).toFixed(1));
-    root.dataset.motionColors = 'active';
+
+  function setText(id, value) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = value;
+  }
+  function setTrack(id, value) {
+    const el = document.getElementById(id);
+    if (el) el.style.left = clamp(value, 0, 100) + '%';
+  }
+  function placeMarker(id, angle, radius = 91) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const rad = (angle - 90) * Math.PI / 180;
+    el.style.left = (104 + Math.cos(rad) * radius) + 'px';
+    el.style.top = (104 + Math.sin(rad) * radius) + 'px';
   }
   function setIntensity(value) {
-    intensity = Math.max(0, Math.min(100, Number(value))) / 100;
+    intensity = clamp(Number(value), 0, 200) / 100;
     if (output) output.value = Math.round(intensity * 100) + '%';
     if (slider) slider.setAttribute('aria-valuetext', Math.round(intensity * 100) + ' la sută');
     try { localStorage.setItem('life-path-color-intensity', String(Math.round(intensity * 100))); } catch {}
     paint();
   }
+  function setMode(enabled) {
+    hslMode = Boolean(enabled);
+    if (modeToggle) modeToggle.checked = hslMode;
+    try { localStorage.setItem('life-path-hsl-mode', String(hslMode)); } catch {}
+    paint();
+  }
+  function paint() {
+    if (!latest) return;
+    const alpha = wrap(latest.alpha);
+    const betaHue = wrap(latest.beta + 180);
+    const gammaHue = wrap(latest.gamma + 90);
+    let hue, saturation = 50, lightness = 50;
+    if (hslMode) {
+      hue = mixHue(base.alpha, alpha, intensity);
+      saturation = clamp(50 + (latest.beta / 180) * 25 * intensity, 0, 100);
+      lightness = clamp(50 + (latest.gamma / 90) * 25 * intensity, 0, 100);
+      root.style.setProperty('--motion-a', hue.toFixed(1));
+      root.style.setProperty('--motion-b', String(base.beta));
+      root.style.setProperty('--motion-g', String(base.gamma));
+      root.style.setProperty('--motion-s', saturation.toFixed(1) + '%');
+      root.style.setProperty('--motion-l', lightness.toFixed(1) + '%');
+    } else {
+      const a = mixHue(base.alpha, alpha, intensity);
+      const b = mixHue(base.beta, betaHue, intensity);
+      const g = mixHue(base.gamma, gammaHue, intensity);
+      root.style.setProperty('--motion-a', a.toFixed(1));
+      root.style.setProperty('--motion-b', b.toFixed(1));
+      root.style.setProperty('--motion-g', g.toFixed(1));
+      root.style.setProperty('--motion-s', '50%');
+      root.style.setProperty('--motion-l', '50%');
+      hue = a;
+    }
+    root.dataset.motionColors = 'active';
+    const wheelCenter = document.getElementById('motionWheelCenter');
+    if (wheelCenter) wheelCenter.style.background = 'hsl(' + hue.toFixed(1) + ' ' + saturation.toFixed(1) + '% ' + lightness.toFixed(1) + '%)';
+    placeMarker('motionMarkerA', alpha);
+    placeMarker('motionMarkerB', betaHue);
+    placeMarker('motionMarkerG', gammaHue);
+    const markerB = document.getElementById('motionMarkerB');
+    const markerG = document.getElementById('motionMarkerG');
+    if (markerB) markerB.style.display = hslMode ? 'none' : '';
+    if (markerG) markerG.style.display = hslMode ? 'none' : '';
+    setText('motionValueA', latest.alpha.toFixed(1) + '° → Hue ' + hue.toFixed(1) + '°');
+    setTrack('motionTrackA', alpha / 360 * 100);
+    if (hslMode) {
+      setText('motionLabelB', 'Beta → Saturation');
+      setText('motionLabelG', 'Gamma → Lightness');
+      setText('motionRangeB0', '0%'); setText('motionRangeB1', '100%');
+      setText('motionRangeG0', '0%'); setText('motionRangeG1', '100%');
+      setText('motionValueB', latest.beta.toFixed(1) + '° → ' + saturation.toFixed(1) + '%');
+      setText('motionValueG', latest.gamma.toFixed(1) + '° → ' + lightness.toFixed(1) + '%');
+      setTrack('motionTrackB', saturation);
+      setTrack('motionTrackG', lightness);
+    } else {
+      setText('motionLabelB', 'Beta → Hue');
+      setText('motionLabelG', 'Gamma → Hue');
+      setText('motionRangeB0', '0° Hue'); setText('motionRangeB1', '360° Hue');
+      setText('motionRangeG0', '0° Hue'); setText('motionRangeG1', '180° Hue');
+      setText('motionValueB', latest.beta.toFixed(1) + '° → Hue ' + betaHue.toFixed(1) + '°');
+      setText('motionValueG', latest.gamma.toFixed(1) + '° → Hue ' + gammaHue.toFixed(1) + '°');
+      setTrack('motionTrackB', betaHue / 360 * 100);
+      setTrack('motionTrackG', gammaHue / 180 * 100);
+    }
+    if (lab) lab.dataset.mapping = hslMode ? 'hsl' : 'hue';
+  }
   if (slider) {
     slider.value = String(Math.round(intensity * 100));
     slider.addEventListener('input', () => setIntensity(slider.value));
-    setIntensity(slider.value);
+  }
+  if (modeToggle) modeToggle.addEventListener('change', () => setMode(modeToggle.checked));
+  if (closeButton) closeButton.addEventListener('click', closeLab);
+  function openLab() {
+    if (!lab) return;
+    lab.classList.add('open');
+    lab.setAttribute('aria-hidden', 'false');
+  }
+  function closeLab() {
+    if (!lab) return;
+    lab.classList.remove('open');
+    lab.setAttribute('aria-hidden', 'true');
+  }
+  window.addEventListener('keydown', event => { if (event.key === 'Escape') closeLab(); });
+  let touchStart = null;
+  document.addEventListener('touchstart', event => {
+    if (!event.touches || event.touches.length !== 1) { touchStart = null; return; }
+    const t = event.touches[0];
+    touchStart = { x: t.clientX, y: t.clientY, fromPanel: Boolean(lab && lab.contains(event.target)) };
+  }, { passive: true });
+  document.addEventListener('touchend', event => {
+    if (!touchStart || !event.changedTouches || !event.changedTouches.length) return;
+    const t = event.changedTouches[0];
+    const dx = t.clientX - touchStart.x, dy = t.clientY - touchStart.y;
+    if (!touchStart.fromPanel && touchStart.x > window.innerWidth * .72 && dx < -85 && Math.abs(dy) < 65) openLab();
+    else if (touchStart.fromPanel && dx > 90 && Math.abs(dy) < 65) closeLab();
+    touchStart = null;
+  }, { passive: true });
+
+  if (!('DeviceOrientationEvent' in window)) {
+    setText('motionValueA', 'Senzor indisponibil');
+    return;
   }
   function onOrientation(event) {
     if (event.alpha == null || event.beta == null || event.gamma == null) return;
