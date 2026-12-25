@@ -1106,8 +1106,6 @@ if(!dataValid){$('birthform').querySelector('[type=submit]').disabled=true;$('er
     const blur=clamp(Math.abs(totals.blur||0)*6,0,18);
     const scale=clamp(1+(totals.scale||0)*0.3,0.5,1.5);
     const rotation=clamp((totals.rotation||0)*45,-180,180);
-    const hueFilter=(totals.hue||0);
-    if(Math.abs(hueFilter)>0.01)filters.push('hue-rotate('+hueFilter.toFixed(2)+'deg)');
     if(Math.abs((totals.saturation||0))>0.001)filters.push('saturate('+clamp(1+(totals.saturation||0)*0.8,0,3).toFixed(3)+')');
     filters.push('contrast('+contrast.toFixed(3)+')','brightness('+brightness.toFixed(3)+')');
     if(Math.abs(gamma-1)>0.001)filters.push('contrast('+gamma.toFixed(3)+')');
@@ -1121,7 +1119,10 @@ if(!dataValid){$('birthform').querySelector('[type=submit]').disabled=true;$('er
       page.style.setProperty('--motion-custom-filter',filters.join(' '));
       page.style.setProperty('--motion-custom-transform','rotate('+rotation.toFixed(2)+'deg) scale('+scale.toFixed(3)+')');
     }
-    root.style.setProperty('--motion-a',hue.toFixed(1));
+    const hueShift=totals.hue||0;
+    root.style.setProperty('--motion-a',wrap(38+hueShift).toFixed(1));
+    root.style.setProperty('--motion-b',wrap(165+hueShift).toFixed(1));
+    root.style.setProperty('--motion-g',wrap(218+hueShift).toFixed(1));
     root.style.setProperty('--motion-s',saturation.toFixed(1)+'%');
     root.style.setProperty('--motion-l',lightness.toFixed(1)+'%');
     const center=el('motionWheelCenter');
@@ -1182,7 +1183,14 @@ if(!dataValid){$('birthform').querySelector('[type=submit]').disabled=true;$('er
     }
     if(lab)lab.dataset.mapping=hslMode?'hsl':'hue';
   }
-  function paint(){if(!latest)return;if(customMode)customPaint();else legacyPaint()}
+  function paint(){
+    if(!latest)return;
+    if(customMode)customPaint();
+    else{
+      if(page){page.classList.remove('motion-custom-filter');page.style.removeProperty('--motion-custom-filter');page.style.removeProperty('--motion-custom-transform')}
+      legacyPaint();
+    }
+  }
   function setMode(){
     hslMode=Boolean(hslToggle&&hslToggle.checked);
     try{localStorage.setItem('life-path-hsl-mode',String(hslMode))}catch{}
