@@ -59,7 +59,6 @@
       <div class="eyebrow">Inginerie · Software · Design</div>
       <h1 id="page-title">Andrei Ven <span>Țilă</span></h1>
       <p>Proiecte construite la întâlnirea dintre gândirea inginerească, software și design. Un portofoliu în creștere.</p>
-      <p class="motion-status" id="motionStatus" role="status" aria-live="polite">Culorile urmăresc orientarea telefonului.</p>
     </section>
     <section aria-labelledby="projects-title">
       <div class="sectionline">
@@ -85,48 +84,5 @@
   </main>
   <footer><div class="wrap">© 2026 Andrei Ven Țilă</div></footer>
 
-<script>
-(function(){
-  const status=document.getElementById('motionStatus');
-  if(!status)return;
-  const root=document.documentElement;
-  const wrap=v=>((v%360)+360)%360;
-  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
-  const base={x:42,y:166,z:208};
-  let reference=null, seen=false;
-  function paint(h){
-    root.style.setProperty('--hue-x',String(Math.round(h.x)));
-    root.style.setProperty('--hue-y',String(Math.round(h.y)));
-    root.style.setProperty('--hue-z',String(Math.round(h.z)));
-    document.body.classList.add('touch-color-on');
-    status.textContent='HUE X '+Math.round(h.x)+'° · HUE Y '+Math.round(h.y)+'° · HUE Z '+Math.round(h.z)+'°';
-  }
-  function handleOrientation(event){
-    if(event.alpha===null||event.beta===null||event.gamma===null)return;
-    const current={alpha:event.alpha,beta:event.beta,gamma:event.gamma};
-    if(!reference){
-      reference=current;
-      seen=true;
-      paint(base);
-      status.textContent='Mișcarea telefonului controlează culorile.';
-      return;
-    }
-    const da=((current.alpha-reference.alpha+540)%360)-180;
-    const db=current.beta-reference.beta;
-    const dg=current.gamma-reference.gamma;
-    paint({
-      x:wrap(base.x+da*2.2),
-      y:wrap(base.y+clamp(db,-90,90)*2.2),
-      z:wrap(base.z+clamp(dg,-90,90)*2.2)
-    });
-  }
-  window.addEventListener('deviceorientation',handleOrientation,{capture:true,passive:true});
-  window.addEventListener('orientationchange',()=>{reference=null;},{passive:true});
-  window.addEventListener('pageshow',()=>{reference=null;},{passive:true});
-  window.setTimeout(()=>{
-    if(!seen)status.textContent='Senzorul de orientare nu este disponibil automat în acest browser.';
-  },1800);
-})();
-</script>
 </body>
 </html>
