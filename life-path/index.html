@@ -983,8 +983,11 @@ if(!dataValid){$('birthform').querySelector('[type=submit]').disabled=true;$('er
   let intensity = 1;
   let hslMode = false;
   try {
-    const saved = Number(localStorage.getItem('life-path-color-intensity'));
-    if (Number.isFinite(saved) && saved >= 0 && saved <= 200) intensity = saved / 100;
+    const savedRaw = localStorage.getItem('life-path-color-intensity');
+    if (savedRaw !== null && savedRaw.trim() !== '') {
+      const saved = Number(savedRaw);
+      if (Number.isFinite(saved) && saved >= 0 && saved <= 200) intensity = saved / 100;
+    }
     hslMode = localStorage.getItem('life-path-hsl-mode') === 'true';
   } catch {}
   if (modeToggle) modeToggle.checked = hslMode;
@@ -1083,6 +1086,7 @@ if(!dataValid){$('birthform').querySelector('[type=submit]').disabled=true;$('er
   if (slider) {
     slider.value = String(Math.round(intensity * 100));
     slider.addEventListener('input', () => setIntensity(slider.value));
+    setIntensity(slider.value);
   }
   if (modeToggle) modeToggle.addEventListener('change', () => setMode(modeToggle.checked));
   if (closeButton) closeButton.addEventListener('click', closeLab);
