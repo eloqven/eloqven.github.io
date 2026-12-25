@@ -459,6 +459,16 @@ body {
 .motion-map-track{height:7px;margin-top:7px;border-radius:10px;background:linear-gradient(90deg,#ffffff22,#ffffff66);position:relative;overflow:visible}
 .motion-map-track i{position:absolute;top:50%;left:0;width:11px;height:11px;border:2px solid var(--panel);border-radius:50%;background:var(--ink);transform:translate(-50%,-50%);box-shadow:0 0 0 1px var(--ink)}
 .motion-lab-note{font-size:10px;line-height:1.5;color:var(--muted);margin:12px 1px 0}
+.motion-custom-settings{padding:12px;border:1px solid var(--stroke);border-radius:12px;background:var(--card);margin:0 0 14px}
+.motion-custom-settings[hidden]{display:none}
+.motion-axis-row{display:grid;grid-template-columns:90px minmax(0,1fr);gap:7px;align-items:center;padding:9px 0;border-bottom:1px solid var(--stroke)}
+.motion-axis-row:last-of-type{border-bottom:0}
+.motion-axis-row>label{display:flex;align-items:center;gap:7px;font-size:12px}
+.motion-axis-row input[type=checkbox]{accent-color:var(--accent);width:17px;height:17px}
+.motion-axis-row select{min-width:0;width:100%;padding:8px 7px;border:1px solid var(--stroke);border-radius:8px;background:var(--bg);color:var(--ink);font-size:12px}
+.motion-axis-row output{grid-column:2;font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums}
+#sus.motion-custom-filter{filter:var(--motion-custom-filter,none);transform:var(--motion-custom-transform,none);transform-origin:50% 30%;will-change:filter,transform}
+
 @media(prefers-reduced-motion:reduce){.motion-lab{transition:none}}
 </style>
 </head>
@@ -467,7 +477,16 @@ body {
 <aside id="motionLab" class="motion-lab" role="dialog" aria-label="Panou secret de mapare a mișcării" aria-hidden="true">
   <div class="motion-lab-head"><h2>Motion lab</h2><button id="motionLabClose" class="motion-lab-close" type="button" aria-label="Închide panoul">×</button></div>
   <p class="motion-lab-intro">Maparea senzorilor telefonului în paleta paginii, în timp real.</p>
-  <label class="motion-lab-mode"><input id="motionHslMode" type="checkbox"><span><strong>Mapare HSL separată</strong><br>Alpha → Hue · Beta → Saturation · Gamma → Lightness</span></label>
+  <label class="motion-lab-mode"><input id="motionHslMode" type="checkbox"><span><strong>Mapare HSL separată (modul actual)</strong><br>Alpha → Hue · Beta → Saturation · Gamma → Lightness</span></label>
+  <label class="motion-lab-mode"><input id="motionCustomMode" type="checkbox"><span><strong>Mod configurabil</strong><br>Debifat: comportamentul actual. Bifat: alegi ce controlează fiecare axă.</span></label>
+  <section id="motionCustomSettings" class="motion-custom-settings" hidden>
+    <div class="motion-lab-section-title">Configurare independentă</div>
+    <p class="motion-lab-note">Activează orice combinație. Mai multe axe pot controla simultan aceeași proprietate; contribuțiile lor se combină.</p>
+    <div class="motion-axis-row"><label><input id="motionAxisAlpha" type="checkbox" checked><strong>Alpha</strong></label><select id="motionMapAlpha" aria-label="Mapare Alpha"></select><output id="motionAxisValueAlpha">Aștept senzorul…</output></div>
+    <div class="motion-axis-row"><label><input id="motionAxisBeta" type="checkbox" checked><strong>Beta</strong></label><select id="motionMapBeta" aria-label="Mapare Beta"></select><output id="motionAxisValueBeta">Aștept senzorul…</output></div>
+    <div class="motion-axis-row"><label><input id="motionAxisGamma" type="checkbox" checked><strong>Gamma</strong></label><select id="motionMapGamma" aria-label="Mapare Gamma"></select><output id="motionAxisValueGamma">Aștept senzorul…</output></div>
+    <div class="motion-lab-note">Parametri disponibili: Hue, Saturation, Lightness, Contrast, Brightness, Exposure, Gamma, Opacity, Grayscale, Sepia, Invert, Blur, Rotation și Scale. Efectele sunt neutre când contribuția lor este zero.</div>
+  </section>
   <label class="motion-lab-slider"><span><span>Intensitate</span><output id="motionIntensityValue">100%</output></span><input id="motionIntensity" type="range" min="0" max="200" step="1" value="100" aria-label="Intensitatea schimbării culorilor, până la 200 la sută"></label>
   <div class="motion-lab-section-title">Cercul cromatic · poziții live</div>
   <div class="motion-wheel-wrap"><div id="motionWheel" class="motion-wheel" aria-label="Cerc cromatic cu pozițiile mapate în timp real"><div id="motionWheelCenter" class="motion-wheel-center"></div><i id="motionMarkerA" class="motion-wheel-marker a"></i><i id="motionMarkerB" class="motion-wheel-marker b"></i><i id="motionMarkerG" class="motion-wheel-marker g"></i></div></div>
@@ -970,181 +989,259 @@ if(!dataValid){$('birthform').querySelector('[type=submit]').disabled=true;$('er
 </script>
 <script>
 (() => {
+  'use strict';
   const root = document.documentElement;
+  const page = document.getElementById('sus');
   const lab = document.getElementById('motionLab');
   const closeButton = document.getElementById('motionLabClose');
   const slider = document.getElementById('motionIntensity');
   const output = document.getElementById('motionIntensityValue');
-  const modeToggle = document.getElementById('motionHslMode');
-  const base = { alpha: 38, beta: 165, gamma: 218 };
+  const hslToggle = document.getElementById('motionHslMode');
+  const customToggle = document.getElementById('motionCustomMode');
+  const customSettings = document.getElementById('motionCustomSettings');
   const wrap = v => ((v % 360) + 360) % 360;
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
-  const mixHue = (from, to, amount) => wrap(from + (((to - from + 540) % 360) - 180) * amount);
-  let intensity = 1;
-  let hslMode = false;
+  const shortest = d => ((d + 540) % 360) - 180;
+  const baseHue = 38;
+  const axes = ['alpha','beta','gamma'];
+  const labels = {alpha:'Alpha',beta:'Beta',gamma:'Gamma'};
+  const properties = [
+    ['none','Niciun efect'],['hue','Hue'],['saturation','Saturation'],['lightness','Lightness'],
+    ['contrast','Contrast'],['brightness','Brightness'],['exposure','Exposure'],['gamma','Gamma'],
+    ['opacity','Opacity'],['grayscale','Grayscale'],['sepia','Sepia'],['invert','Invert'],
+    ['blur','Blur'],['rotation','Rotation'],['scale','Scale']
+  ];
+  const defaults = {alpha:'hue',beta:'saturation',gamma:'lightness'};
+  const config = {
+    enabled:{alpha:true,beta:true,gamma:true},
+    mapping:{...defaults}
+  };
+  let intensity = 1, hslMode = false, customMode = false;
   try {
-    const savedRaw = localStorage.getItem('life-path-color-intensity');
-    if (savedRaw !== null && savedRaw.trim() !== '') {
-      const saved = Number(savedRaw);
-      if (Number.isFinite(saved) && saved >= 0 && saved <= 200) intensity = saved / 100;
-    }
+    const savedIntensity = Number(localStorage.getItem('life-path-color-intensity'));
+    if (Number.isFinite(savedIntensity) && savedIntensity >= 0 && savedIntensity <= 200) intensity = savedIntensity/100;
     hslMode = localStorage.getItem('life-path-hsl-mode') === 'true';
+    customMode = localStorage.getItem('life-path-custom-mode') === 'true';
+    const saved = JSON.parse(localStorage.getItem('life-path-motion-config') || 'null');
+    if (saved && saved.enabled && saved.mapping) for (const axis of axes) {
+      if (typeof saved.enabled[axis] === 'boolean') config.enabled[axis] = saved.enabled[axis];
+      if (properties.some(p=>p[0]===saved.mapping[axis])) config.mapping[axis] = saved.mapping[axis];
+    }
   } catch {}
-  if (modeToggle) modeToggle.checked = hslMode;
-  let latest = null;
-  let raf = 0;
+  if (hslToggle) hslToggle.checked = hslMode;
+  if (customToggle) customToggle.checked = customMode;
+  if (customSettings) customSettings.hidden = !customMode;
 
-  function setText(id, value) {
-    const el = document.getElementById(id);
-    if (el) el.textContent = value;
+  function el(id){return document.getElementById(id)}
+  function setText(id,value){const node=el(id);if(node)node.textContent=value}
+  function setTrack(id,value){const node=el(id);if(node)node.style.left=clamp(value,0,100)+'%'}
+  function placeMarker(id,angle,radius=91){
+    const node=el(id);if(!node)return;
+    const rad=(wrap(angle)-90)*Math.PI/180;
+    node.style.left=(104+Math.cos(rad)*radius)+'px';
+    node.style.top=(104+Math.sin(rad)*radius)+'px';
   }
-  function setTrack(id, value) {
-    const el = document.getElementById(id);
-    if (el) el.style.left = clamp(value, 0, 100) + '%';
+  function persist(){
+    try{
+      localStorage.setItem('life-path-motion-config',JSON.stringify(config));
+      localStorage.setItem('life-path-custom-mode',String(customMode));
+      localStorage.setItem('life-path-hsl-mode',String(hslMode));
+    }catch{}
   }
-  function placeMarker(id, angle, radius = 91) {
-    const el = document.getElementById(id);
-    if (!el) return;
-    const rad = (angle - 90) * Math.PI / 180;
-    el.style.left = (104 + Math.cos(rad) * radius) + 'px';
-    el.style.top = (104 + Math.sin(rad) * radius) + 'px';
-  }
-  function setIntensity(value) {
-    intensity = clamp(Number(value), 0, 200) / 100;
-    if (output) output.value = Math.round(intensity * 100) + '%';
-    if (slider) slider.setAttribute('aria-valuetext', Math.round(intensity * 100) + ' la sută');
-    try { localStorage.setItem('life-path-color-intensity', String(Math.round(intensity * 100))); } catch {}
+  function setIntensity(value){
+    intensity=clamp(Number(value),0,200)/100;
+    if(output)output.value=Math.round(intensity*100)+'%';
+    if(slider)slider.setAttribute('aria-valuetext',Math.round(intensity*100)+' la sută');
+    try{localStorage.setItem('life-path-color-intensity',String(Math.round(intensity*100)))}catch{}
     paint();
   }
-  function setMode(enabled) {
-    hslMode = Boolean(enabled);
-    if (modeToggle) modeToggle.checked = hslMode;
-    try { localStorage.setItem('life-path-hsl-mode', String(hslMode)); } catch {}
+  function renderConfig(){
+    for(const axis of axes){
+      const checkbox=el('motionAxis'+labels[axis]);
+      const select=el('motionMap'+labels[axis]);
+      if(checkbox)checkbox.checked=config.enabled[axis];
+      if(select){
+        if(!select.options.length)for(const [value,label] of properties){
+          const option=document.createElement('option');option.value=value;option.textContent=label;select.append(option);
+        }
+        select.value=config.mapping[axis];
+        select.disabled=!config.enabled[axis];
+      }
+    }
+    if(customSettings)customSettings.hidden=!customMode;
+    if(hslToggle)hslToggle.disabled=customMode;
+  }
+  function contribution(axis){
+    const v=latest[axis];
+    if(axis==='alpha')return shortest(v-alphaNeutral)/180;
+    if(axis==='beta')return clamp(v/180,-1,1);
+    return clamp(v/90,-1,1);
+  }
+  const alphaNeutral=180;
+  function customPaint(){
+    const totals={};let hue=baseHue,saturation=50,lightness=50;
+    for(const axis of axes){
+      if(!config.enabled[axis])continue;
+      const prop=config.mapping[axis];if(prop==='none')continue;
+      const n=contribution(axis)*intensity;
+      if(prop==='hue'){
+        const angle=axis==='alpha'?latest.alpha:(n*180);
+        totals.hue=(totals.hue||0)+(axis==='alpha'?shortest(angle-baseHue):n*180);
+      }else if(prop==='saturation')saturation+=n*25;
+      else if(prop==='lightness')lightness+=n*25;
+      else totals[prop]=(totals[prop]||0)+n;
+      const out=el('motionAxisValue'+labels[axis]);
+      if(out)out.value=latest[axis].toFixed(1)+'° → '+properties.find(p=>p[0]===prop)[1];
+    }
+    hue=wrap(baseHue+(totals.hue||0));
+    saturation=clamp(saturation,0,100);lightness=clamp(lightness,0,100);
+    const filters=[];
+    const contrast=clamp(1+(totals.contrast||0)*0.8,0,3);
+    const brightness=clamp(1+(totals.brightness||0)*0.65+(totals.exposure||0)*0.65,0,3);
+    const gamma=clamp(1+(totals.gamma||0)*0.7,0.2,2.5);
+    const opacity=clamp(1+(totals.opacity||0)*0.5,0,1.5);
+    const gray=clamp(Math.abs(totals.grayscale||0),0,1);
+    const sepia=clamp(Math.abs(totals.sepia||0),0,1);
+    const invert=clamp(Math.abs(totals.invert||0),0,1);
+    const blur=clamp(Math.abs(totals.blur||0)*6,0,18);
+    const scale=clamp(1+(totals.scale||0)*0.3,0.5,1.5);
+    const rotation=clamp((totals.rotation||0)*45,-180,180);
+    const hueFilter=(totals.hue||0);
+    if(Math.abs(hueFilter)>0.01)filters.push('hue-rotate('+hueFilter.toFixed(2)+'deg)');
+    if(Math.abs((totals.saturation||0))>0.001)filters.push('saturate('+clamp(1+(totals.saturation||0)*0.8,0,3).toFixed(3)+')');
+    filters.push('contrast('+contrast.toFixed(3)+')','brightness('+brightness.toFixed(3)+')');
+    if(Math.abs(gamma-1)>0.001)filters.push('contrast('+gamma.toFixed(3)+')');
+    if(gray>0)filters.push('grayscale('+gray.toFixed(3)+')');
+    if(sepia>0)filters.push('sepia('+sepia.toFixed(3)+')');
+    if(invert>0)filters.push('invert('+invert.toFixed(3)+')');
+    if(blur>0.05)filters.push('blur('+blur.toFixed(2)+'px)');
+    filters.push('opacity('+clamp(opacity,0,1).toFixed(3)+')');
+    if(page){
+      page.classList.add('motion-custom-filter');
+      page.style.setProperty('--motion-custom-filter',filters.join(' '));
+      page.style.setProperty('--motion-custom-transform','rotate('+rotation.toFixed(2)+'deg) scale('+scale.toFixed(3)+')');
+    }
+    root.style.setProperty('--motion-a',hue.toFixed(1));
+    root.style.setProperty('--motion-s',saturation.toFixed(1)+'%');
+    root.style.setProperty('--motion-l',lightness.toFixed(1)+'%');
+    const center=el('motionWheelCenter');
+    if(center)center.style.background='hsl('+hue.toFixed(1)+' '+saturation.toFixed(1)+'% '+lightness.toFixed(1)+'%)';
+    setText('motionLegendA','Alpha · '+labels[config.mapping.alpha]);
+    setText('motionLegendB','Beta · '+labels[config.mapping.beta]);
+    setText('motionLegendG','Gamma · '+labels[config.mapping.gamma]);
+    for(const axis of axes){
+      const id=axis==='alpha'?'A':axis==='beta'?'B':'G';
+      const angle=axis==='alpha'?latest.alpha:axis==='beta'?latest.beta+180:latest.gamma+90;
+      placeMarker('motionMarker'+id,angle);
+      setTrack('motionTrack'+id,wrap(angle)/360*100);
+      setText('motionValue'+id,latest[axis].toFixed(1)+'° → '+(config.enabled[axis]?properties.find(p=>p[0]===config.mapping[axis])[1]:'dezactivat'));
+    }
+    setText('motionLabelB','Beta → '+(config.enabled.beta?properties.find(p=>p[0]===config.mapping.beta)[1]:'oprit'));
+    setText('motionLabelG','Gamma → '+(config.enabled.gamma?properties.find(p=>p[0]===config.mapping.gamma)[1]:'oprit'));
+    if(lab)lab.dataset.mapping='custom';
+    setText('motionIntensityValue',Math.round(intensity*100)+'%');
+  }
+  let latest=null,smoothed=null,raf=0;
+  function legacyPaint(){
+    if(!latest)return;
+    const alpha=wrap(latest.alpha),betaHue=wrap(latest.beta+180),gammaHue=wrap(latest.gamma+90);
+    let hue,saturation=50,lightness=50;
+    const mixHue=(from,to,amount)=>wrap(from+shortest(to-from)*amount);
+    if(hslMode){
+      hue=mixHue(38,alpha,intensity);
+      saturation=clamp(50+(latest.beta/180)*25*intensity,0,100);
+      lightness=clamp(50+(latest.gamma/90)*25*intensity,0,100);
+      root.style.setProperty('--motion-a',hue.toFixed(1));root.style.setProperty('--motion-b','165');root.style.setProperty('--motion-g','218');
+      root.style.setProperty('--motion-s',saturation.toFixed(1)+'%');root.style.setProperty('--motion-l',lightness.toFixed(1)+'%');
+    }else{
+      const a=mixHue(38,alpha,intensity),b=mixHue(165,betaHue,intensity),g=mixHue(218,gammaHue,intensity);
+      root.style.setProperty('--motion-a',a.toFixed(1));root.style.setProperty('--motion-b',b.toFixed(1));root.style.setProperty('--motion-g',g.toFixed(1));
+      root.style.setProperty('--motion-s','50%');root.style.setProperty('--motion-l','50%');hue=a;
+    }
+    root.dataset.motionColors='active';
+    const center=el('motionWheelCenter');if(center)center.style.background='hsl('+hue.toFixed(1)+' '+saturation.toFixed(1)+'% '+lightness.toFixed(1)+'%)';
+    placeMarker('motionMarkerA',alpha,hslMode?42+saturation*.49:91);placeMarker('motionMarkerB',betaHue);placeMarker('motionMarkerG',gammaHue);
+    const ma=el('motionMarkerA'),mb=el('motionMarkerB'),mg=el('motionMarkerG');
+    if(ma)ma.style.background='hsl('+hue.toFixed(1)+' '+saturation.toFixed(1)+'% '+lightness.toFixed(1)+'%)';
+    if(mb)mb.style.display=hslMode?'none':'';if(mg)mg.style.display=hslMode?'none':'';
+    setText('motionLegendA',hslMode?'Hue · unghi':'Alpha');setText('motionLegendB',hslMode?'Saturație · rază':'Beta');setText('motionLegendG',hslMode?'Lightness · luminozitate':'Gamma');
+    setText('motionValueA',latest.alpha.toFixed(1)+'° → Hue '+hue.toFixed(1)+'°');setTrack('motionTrackA',alpha/360*100);
+    if(hslMode){
+      setText('motionLabelB','Beta → Saturation');setText('motionLabelG','Gamma → Lightness');
+      const lo=clamp(50-25*intensity,0,100),hi=clamp(50+25*intensity,0,100);
+      setText('motionRangeB0','−180° / '+lo.toFixed(0)+'%');setText('motionRangeB1','+180° / '+hi.toFixed(0)+'%');
+      setText('motionRangeG0','−90° / '+lo.toFixed(0)+'%');setText('motionRangeG1','+90° / '+hi.toFixed(0)+'%');
+      setText('motionValueB',latest.beta.toFixed(1)+'° → '+saturation.toFixed(1)+'%');setText('motionValueG',latest.gamma.toFixed(1)+'° → '+lightness.toFixed(1)+'%');
+      setTrack('motionTrackB',(saturation-lo)/(hi-lo||1)*100);setTrack('motionTrackG',(lightness-lo)/(hi-lo||1)*100);
+    }else{
+      setText('motionLabelB','Beta → Hue');setText('motionLabelG','Gamma → Hue');
+      setText('motionRangeB0','−180° → Hue 0°');setText('motionRangeB1','+180° → Hue 360°');
+      setText('motionRangeG0','−90° → Hue 0°');setText('motionRangeG1','+90° → Hue 180°');
+      setText('motionValueB',latest.beta.toFixed(1)+'° → Hue '+betaHue.toFixed(1)+'°');setText('motionValueG',latest.gamma.toFixed(1)+'° → Hue '+gammaHue.toFixed(1)+'°');
+      setTrack('motionTrackB',betaHue/360*100);setTrack('motionTrackG',gammaHue/180*100);
+    }
+    if(lab)lab.dataset.mapping=hslMode?'hsl':'hue';
+  }
+  function paint(){if(!latest)return;if(customMode)customPaint();else legacyPaint()}
+  function setMode(){
+    hslMode=Boolean(hslToggle&&hslToggle.checked);
+    try{localStorage.setItem('life-path-hsl-mode',String(hslMode))}catch{}
     paint();
   }
-  function paint() {
-    if (!latest) return;
-    const alpha = wrap(latest.alpha);
-    const betaHue = wrap(latest.beta + 180);
-    const gammaHue = wrap(latest.gamma + 90);
-    let hue, saturation = 50, lightness = 50;
-    if (hslMode) {
-      hue = mixHue(base.alpha, alpha, intensity);
-      saturation = clamp(50 + (latest.beta / 180) * 25 * intensity, 0, 100);
-      lightness = clamp(50 + (latest.gamma / 90) * 25 * intensity, 0, 100);
-      root.style.setProperty('--motion-a', hue.toFixed(1));
-      root.style.setProperty('--motion-b', String(base.beta));
-      root.style.setProperty('--motion-g', String(base.gamma));
-      root.style.setProperty('--motion-s', saturation.toFixed(1) + '%');
-      root.style.setProperty('--motion-l', lightness.toFixed(1) + '%');
-    } else {
-      const a = mixHue(base.alpha, alpha, intensity);
-      const b = mixHue(base.beta, betaHue, intensity);
-      const g = mixHue(base.gamma, gammaHue, intensity);
-      root.style.setProperty('--motion-a', a.toFixed(1));
-      root.style.setProperty('--motion-b', b.toFixed(1));
-      root.style.setProperty('--motion-g', g.toFixed(1));
-      root.style.setProperty('--motion-s', '50%');
-      root.style.setProperty('--motion-l', '50%');
-      hue = a;
-    }
-    root.dataset.motionColors = 'active';
-    const wheelCenter = document.getElementById('motionWheelCenter');
-    if (wheelCenter) wheelCenter.style.background = 'hsl(' + hue.toFixed(1) + ' ' + saturation.toFixed(1) + '% ' + lightness.toFixed(1) + '%)';
-    const markerA = document.getElementById('motionMarkerA');
-    placeMarker('motionMarkerA', alpha, hslMode ? 42 + saturation * 0.49 : 91);
-    placeMarker('motionMarkerB', betaHue);
-    placeMarker('motionMarkerG', gammaHue);
-    if (markerA) markerA.style.background = 'hsl(' + hue.toFixed(1) + ' ' + saturation.toFixed(1) + '% ' + lightness.toFixed(1) + '%)';
-    const markerB = document.getElementById('motionMarkerB');
-    const markerG = document.getElementById('motionMarkerG');
-    if (markerB) markerB.style.display = hslMode ? 'none' : '';
-    if (markerG) markerG.style.display = hslMode ? 'none' : '';
-    setText('motionLegendA', hslMode ? 'Hue · unghi' : 'Alpha');
-    setText('motionLegendB', hslMode ? 'Saturație · rază' : 'Beta');
-    setText('motionLegendG', hslMode ? 'Lightness · luminozitate' : 'Gamma');
-    setText('motionValueA', latest.alpha.toFixed(1) + '° → Hue ' + hue.toFixed(1) + '°');
-    setTrack('motionTrackA', alpha / 360 * 100);
-    if (hslMode) {
-      setText('motionLabelB', 'Beta → Saturation');
-      setText('motionLabelG', 'Gamma → Lightness');
-      const sMin = clamp(50 - 25 * intensity, 0, 100), sMax = clamp(50 + 25 * intensity, 0, 100);
-      const lMin = clamp(50 - 25 * intensity, 0, 100), lMax = clamp(50 + 25 * intensity, 0, 100);
-      setText('motionRangeB0', '−180° / ' + sMin.toFixed(0) + '%'); setText('motionRangeB1', '+180° / ' + sMax.toFixed(0) + '%');
-      setText('motionRangeG0', '−90° / ' + lMin.toFixed(0) + '%'); setText('motionRangeG1', '+90° / ' + lMax.toFixed(0) + '%');
-      setText('motionValueB', latest.beta.toFixed(1) + '° → ' + saturation.toFixed(1) + '%');
-      setText('motionValueG', latest.gamma.toFixed(1) + '° → ' + lightness.toFixed(1) + '%');
-      setTrack('motionTrackB', sMax === sMin ? 50 : (saturation - sMin) / (sMax - sMin) * 100);
-      setTrack('motionTrackG', lMax === lMin ? 50 : (lightness - lMin) / (lMax - lMin) * 100);
-    } else {
-      setText('motionLabelB', 'Beta → Hue');
-      setText('motionLabelG', 'Gamma → Hue');
-      setText('motionRangeB0', '−180° → Hue 0°'); setText('motionRangeB1', '+180° → Hue 360°');
-      setText('motionRangeG0', '−90° → Hue 0°'); setText('motionRangeG1', '+90° → Hue 180°');
-      setText('motionValueB', latest.beta.toFixed(1) + '° → Hue ' + betaHue.toFixed(1) + '°');
-      setText('motionValueG', latest.gamma.toFixed(1) + '° → Hue ' + gammaHue.toFixed(1) + '°');
-      setTrack('motionTrackB', betaHue / 360 * 100);
-      setTrack('motionTrackG', gammaHue / 180 * 100);
-    }
-    if (lab) lab.dataset.mapping = hslMode ? 'hsl' : 'hue';
+  function setCustomMode(){
+    customMode=Boolean(customToggle&&customToggle.checked);
+    renderConfig();persist();paint();
   }
-  if (slider) {
-    slider.value = String(Math.round(intensity * 100));
-    slider.addEventListener('input', () => setIntensity(slider.value));
-    setIntensity(slider.value);
+  function openLab(){if(!lab)return;lab.classList.add('open');lab.setAttribute('aria-hidden','false')}
+  function closeLab(){if(!lab)return;lab.classList.remove('open');lab.setAttribute('aria-hidden','true')}
+  if(closeButton)closeButton.addEventListener('click',closeLab);
+  if(slider){slider.value=String(Math.round(intensity*100));slider.addEventListener('input',()=>setIntensity(slider.value));if(output)output.value=Math.round(intensity*100)+'%'}
+  if(hslToggle)hslToggle.addEventListener('change',setMode);
+  if(customToggle)customToggle.addEventListener('change',setCustomMode);
+  for(const axis of axes){
+    const checkbox=el('motionAxis'+labels[axis]),select=el('motionMap'+labels[axis]);
+    if(checkbox)checkbox.addEventListener('change',()=>{config.enabled[axis]=checkbox.checked;renderConfig();persist();paint()});
+    if(select)select.addEventListener('change',()=>{config.mapping[axis]=select.value;persist();paint()});
   }
-  if (modeToggle) modeToggle.addEventListener('change', () => setMode(modeToggle.checked));
-  if (closeButton) closeButton.addEventListener('click', closeLab);
-  function openLab() {
-    if (!lab) return;
-    lab.classList.add('open');
-    lab.setAttribute('aria-hidden', 'false');
-  }
-  function closeLab() {
-    if (!lab) return;
-    lab.classList.remove('open');
-    lab.setAttribute('aria-hidden', 'true');
-  }
-  window.addEventListener('keydown', event => { if (event.key === 'Escape') closeLab(); });
-  let touchStart = null;
-  document.addEventListener('touchstart', event => {
-    if (!event.touches || event.touches.length !== 1) { touchStart = null; return; }
-    const t = event.touches[0];
-    touchStart = { x: t.clientX, y: t.clientY, fromPanel: Boolean(lab && lab.contains(event.target)) };
-  }, { passive: true });
-  document.addEventListener('touchend', event => {
-    if (!touchStart || !event.changedTouches || !event.changedTouches.length) return;
-    const t = event.changedTouches[0];
-    const dx = t.clientX - touchStart.x, dy = t.clientY - touchStart.y;
-    if (!touchStart.fromPanel && touchStart.x > window.innerWidth * .72 && dx < -85 && Math.abs(dy) < 65) openLab();
-    else if (touchStart.fromPanel && dx > 90 && Math.abs(dy) < 65) closeLab();
-    touchStart = null;
-  }, { passive: true });
+  renderConfig();
+  window.addEventListener('keydown',event=>{if(event.key==='Escape')closeLab()});
+  let touchStart=null;
+  document.addEventListener('touchstart',event=>{
+    if(!event.touches||event.touches.length!==1){touchStart=null;return}
+    const t=event.touches[0];touchStart={x:t.clientX,y:t.clientY,fromPanel:Boolean(lab&&lab.contains(event.target))};
+  },{passive:true});
+  document.addEventListener('touchend',event=>{
+    if(!touchStart||!event.changedTouches||!event.changedTouches.length)return;
+    const t=event.changedTouches[0],dx=t.clientX-touchStart.x,dy=t.clientY-touchStart.y;
+    if(!touchStart.fromPanel&&touchStart.x>window.innerWidth*.72&&dx<-85&&Math.abs(dy)<65)openLab();
+    else if(touchStart.fromPanel&&dx>90&&Math.abs(dy)<65)closeLab();
+    touchStart=null;
+  },{passive:true});
 
-  if (!('DeviceOrientationEvent' in window)) {
-    setText('motionValueA', 'Senzor indisponibil');
-    return;
+  if(!('DeviceOrientationEvent' in window)){setText('motionValueA','Senzor indisponibil');return}
+  function onOrientation(event){
+    if(event.alpha==null||event.beta==null||event.gamma==null)return;
+    const raw={alpha:wrap(event.alpha),beta:event.beta,gamma:event.gamma};
+    if(!smoothed){smoothed={...raw};latest={...raw}}
+    else{
+      smoothed.alpha=wrap(smoothed.alpha+shortest(raw.alpha-smoothed.alpha)*.22);
+      smoothed.beta+= (raw.beta-smoothed.beta)*.22;
+      smoothed.gamma+=(raw.gamma-smoothed.gamma)*.22;
+      latest={...smoothed};
+    }
+    if(!raf)raf=requestAnimationFrame(()=>{raf=0;paint()});
   }
-  function onOrientation(event) {
-    if (event.alpha == null || event.beta == null || event.gamma == null) return;
-    latest = { alpha: event.alpha, beta: event.beta, gamma: event.gamma };
-    if (!raf) raf = requestAnimationFrame(() => { raf = 0; paint(); });
+  function start(){
+    window.addEventListener('deviceorientation',onOrientation,true);
+    window.addEventListener('deviceorientationabsolute',onOrientation,true);
   }
-  function start() {
-    window.addEventListener('deviceorientation', onOrientation, true);
-    window.addEventListener('deviceorientationabsolute', onOrientation, true);
-  }
-  if (typeof DeviceOrientationEvent.requestPermission === 'function') {
-    const request = () => {
-      DeviceOrientationEvent.requestPermission().then(permission => { if (permission === 'granted') start(); }).catch(() => {});
-      window.removeEventListener('pointerdown', request, true);
-      window.removeEventListener('touchstart', request, true);
-      window.removeEventListener('keydown', request, true);
+  if(typeof DeviceOrientationEvent.requestPermission==='function'){
+    const request=()=>{
+      DeviceOrientationEvent.requestPermission().then(permission=>{if(permission==='granted')start()}).catch(()=>{});
+      window.removeEventListener('pointerdown',request,true);window.removeEventListener('touchstart',request,true);window.removeEventListener('keydown',request,true);
     };
-    window.addEventListener('pointerdown', request, true);
-    window.addEventListener('touchstart', request, true);
-    window.addEventListener('keydown', request, true);
-  } else start();
+    window.addEventListener('pointerdown',request,true);window.addEventListener('touchstart',request,true);window.addEventListener('keydown',request,true);
+  }else start();
 })();
 </script>
 </body></html>
