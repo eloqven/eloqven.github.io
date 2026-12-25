@@ -338,6 +338,84 @@ body,.card,.topbar,.field select,.date-button,.day-menu,.calendar-days button,.b
 button.context-info{box-sizing:border-box;min-width:0;min-height:0;max-width:none;max-height:none;aspect-ratio:1/1;flex:none;padding:0;line-height:1;text-align:center;border-radius:50%;display:inline-grid;place-items:center}
 #frequencyCard #bars .barrow>button.context-info{min-height:0;min-width:0;height:17px;width:17px}
 @media(max-width:450px){#frequencyCard #bars .barrow>button.context-info{height:15px;width:15px}}
+
+/* Three-axis device motion drives the whole interface palette. */
+:root {
+  --motion-a: 38;
+  --motion-b: 165;
+  --motion-g: 218;
+  --bg: hsl(var(--motion-g) 48% 8%);
+  --panel: hsl(var(--motion-g) 42% 13%);
+  --card: hsl(var(--motion-g) 40% 17%);
+  --stroke: hsl(var(--motion-b) 28% 34%);
+  --ink: hsl(var(--motion-a) 22% 96%);
+  --muted: hsl(var(--motion-a) 15% 76%);
+  --sub: hsl(var(--motion-b) 18% 65%);
+  --accent: hsl(var(--motion-a) 88% 70%);
+  --aqua: hsl(var(--motion-b) 65% 65%);
+  --coral: hsl(var(--motion-g) 82% 72%);
+  --date-day: hsl(var(--motion-b) 65% 65%);
+  --date-month: hsl(var(--motion-g) 82% 72%);
+  --date-year: hsl(var(--motion-a) 88% 70%);
+  transition: color .18s linear;
+}
+body {
+  background:
+    radial-gradient(ellipse 80% 42% at 50% 0%, hsl(var(--motion-a) 60% 28% / .75), transparent 72%),
+    radial-gradient(ellipse 70% 60% at 100% 100%, hsl(var(--motion-b) 65% 24% / .6), transparent 70%),
+    linear-gradient(125deg, hsl(var(--motion-g) 55% 8%), hsl(var(--motion-a) 38% 13%) 48%, hsl(var(--motion-b) 48% 10%));
+  background-attachment: fixed;
+  transition: background .22s linear, color .22s linear;
+}
+.card,.statbox,.sourcebox,.method,.year-table-panel,.year-plot-panel,
+.day-menu,.numbermedallion,.insight,.notice,.step,.field input,.field select,
+.date-button,.theme-toggle,.master-chip.achievement-card,.master-of-masters,
+.achievement-joint,.master-pair-card,.own-route,.context-tip {
+  transition: background-color .22s linear, border-color .22s linear, color .22s linear;
+}
+:root[data-motion-colors="active"] .topbar {
+  background: hsl(var(--motion-g) 45% 8% / .9);
+  border-color: hsl(var(--motion-b) 35% 45%);
+}
+:root[data-motion-colors="active"] .card {
+  background: linear-gradient(145deg,
+    hsl(var(--motion-a) 48% 21%),
+    hsl(var(--motion-b) 40% 13%) 52%,
+    hsl(var(--motion-g) 42% 11%));
+  border-color: hsl(var(--motion-b) 42% 48%);
+}
+:root[data-motion-colors="active"] .statbox,
+:root[data-motion-colors="active"] .sourcebox,
+:root[data-motion-colors="active"] .method,
+:root[data-motion-colors="active"] .year-table-panel,
+:root[data-motion-colors="active"] .year-plot-panel {
+  background: hsl(var(--motion-g) 42% 14%);
+  border-color: hsl(var(--motion-b) 35% 42%);
+}
+:root[data-motion-colors="active"] .btn:not(.secondary) {
+  background: hsl(var(--motion-a) 88% 72%);
+  border-color: hsl(var(--motion-a) 65% 55%);
+  color: hsl(var(--motion-g) 55% 10%);
+}
+:root[data-motion-colors="active"] .barfill,
+:root[data-motion-colors="active"] .daycol .rect {
+  background: linear-gradient(90deg,
+    hsl(var(--motion-b) 65% 58%),
+    hsl(var(--motion-a) 85% 72%));
+}
+:root[data-motion-colors="active"] .numbermedallion {
+  background: radial-gradient(circle at 50% 35%,
+    hsl(var(--motion-a) 75% 48% / .45), transparent 72%),
+    hsl(var(--motion-g) 42% 17%);
+  border-color: hsl(var(--motion-a) 65% 65%);
+}
+:root:not([data-theme="dark"])[data-motion-colors="active"] {
+  color-scheme: dark;
+}
+:root:not([data-theme="dark"])[data-motion-colors="active"] body {
+  color: var(--ink);
+}
+
 </style>
 </head>
 <body>
@@ -829,4 +907,63 @@ help(document.querySelector('#statistici .statgrid .statbox:nth-child(2)>span'),
 for(const el of document.querySelectorAll('.chartlegend>span'))help(el,el.textContent,el.classList.contains('baseline-key')?'Linia 1× reprezintă media zilnică a anului.':el.classList.contains('week')?'Sâmbătă sau duminică.':'Luni până vineri, inclusiv sărbătorile legale.',false);
 $('export').onclick=()=>{let content='data,nascuti_vii\n'+rows.map(r=>`${r.y}-${String(r.m).padStart(2,'0')}-${String(r.d).padStart(2,'0')},${r.n}`).join('\n');let blob=new Blob([content],{type:'text/csv;charset=utf-8'});let url=URL.createObjectURL(blob);let a=document.createElement('a');a.href=url;a.download='ins_nascuti_vii_1995_2025.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 if(!dataValid){$('birthform').querySelector('[type=submit]').disabled=true;$('error').textContent='Datele statistice nu au trecut verificarea de integritate. Calculatorul este momentan indisponibil.';$('error').style.display='block';console.error('Integritatea setului INS a eșuat');}
-</script></body></html>
+</script>
+<script id="device-color-motion">
+(() => {
+  const root = document.documentElement;
+  if (!('DeviceOrientationEvent' in window)) return;
+
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const wrap = v => ((v % 360) + 360) % 360;
+  let reference = null;
+  let latest = null;
+  let raf = 0;
+  const state = { alpha: 0, beta: 0, gamma: 0 };
+
+  function paint() {
+    raf = 0;
+    if (!latest) return;
+    const { alpha, beta, gamma } = latest;
+
+    // Each physical rotation axis drives a separate, full-strength hue channel.
+    const a = wrap(alpha * 1.0);
+    const b = wrap((beta + 180) * 1.0);
+    const g = wrap((gamma + 90) * 1.0);
+
+    root.style.setProperty('--motion-a', a.toFixed(1));
+    root.style.setProperty('--motion-b', b.toFixed(1));
+    root.style.setProperty('--motion-g', g.toFixed(1));
+    root.dataset.motionColors = 'active';
+  }
+
+  function onOrientation(event) {
+    if (event.alpha == null || event.beta == null || event.gamma == null) return;
+    latest = { alpha: event.alpha, beta: event.beta, gamma: event.gamma };
+    if (!raf) raf = requestAnimationFrame(paint);
+  }
+
+  function start() {
+    window.addEventListener('deviceorientation', onOrientation, true);
+    window.addEventListener('deviceorientationabsolute', onOrientation, true);
+  }
+
+  if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+    // iOS requires a user gesture. Start on the first ordinary interaction,
+    // without adding a visible button or asking the user to press a control.
+    const request = () => {
+      DeviceOrientationEvent.requestPermission().then(permission => {
+        if (permission === 'granted') start();
+      }).catch(() => {});
+      window.removeEventListener('pointerdown', request, true);
+      window.removeEventListener('touchstart', request, true);
+      window.removeEventListener('keydown', request, true);
+    };
+    window.addEventListener('pointerdown', request, true);
+    window.addEventListener('touchstart', request, true);
+    window.addEventListener('keydown', request, true);
+  } else {
+    start();
+  }
+})();
+</script>
+</body></html>
