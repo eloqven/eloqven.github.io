@@ -1060,17 +1060,19 @@ if(!dataValid){$('birthform').querySelector('[type=submit]').disabled=true;$('er
     if (hslMode) {
       setText('motionLabelB', 'Beta → Saturation');
       setText('motionLabelG', 'Gamma → Lightness');
-      setText('motionRangeB0', '0%'); setText('motionRangeB1', '100%');
-      setText('motionRangeG0', '0%'); setText('motionRangeG1', '100%');
+      const sMin = clamp(50 - 25 * intensity, 0, 100), sMax = clamp(50 + 25 * intensity, 0, 100);
+      const lMin = clamp(50 - 25 * intensity, 0, 100), lMax = clamp(50 + 25 * intensity, 0, 100);
+      setText('motionRangeB0', '−180° / ' + sMin.toFixed(0) + '%'); setText('motionRangeB1', '+180° / ' + sMax.toFixed(0) + '%');
+      setText('motionRangeG0', '−90° / ' + lMin.toFixed(0) + '%'); setText('motionRangeG1', '+90° / ' + lMax.toFixed(0) + '%');
       setText('motionValueB', latest.beta.toFixed(1) + '° → ' + saturation.toFixed(1) + '%');
       setText('motionValueG', latest.gamma.toFixed(1) + '° → ' + lightness.toFixed(1) + '%');
-      setTrack('motionTrackB', saturation);
-      setTrack('motionTrackG', lightness);
+      setTrack('motionTrackB', sMax === sMin ? 50 : (saturation - sMin) / (sMax - sMin) * 100);
+      setTrack('motionTrackG', lMax === lMin ? 50 : (lightness - lMin) / (lMax - lMin) * 100);
     } else {
       setText('motionLabelB', 'Beta → Hue');
       setText('motionLabelG', 'Gamma → Hue');
-      setText('motionRangeB0', '0° Hue'); setText('motionRangeB1', '360° Hue');
-      setText('motionRangeG0', '0° Hue'); setText('motionRangeG1', '180° Hue');
+      setText('motionRangeB0', '−180° → Hue 0°'); setText('motionRangeB1', '+180° → Hue 360°');
+      setText('motionRangeG0', '−90° → Hue 0°'); setText('motionRangeG1', '+90° → Hue 180°');
       setText('motionValueB', latest.beta.toFixed(1) + '° → Hue ' + betaHue.toFixed(1) + '°');
       setText('motionValueG', latest.gamma.toFixed(1) + '° → Hue ' + gammaHue.toFixed(1) + '°');
       setTrack('motionTrackB', betaHue / 360 * 100);
