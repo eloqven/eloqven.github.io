@@ -467,6 +467,15 @@ body {
 .motion-axis-row input[type=checkbox]{accent-color:var(--accent);width:17px;height:17px}
 .motion-axis-row select{min-width:0;width:100%;padding:8px 7px;border:1px solid var(--stroke);border-radius:8px;background:var(--bg);color:var(--ink);font-size:12px}
 .motion-axis-row output{grid-column:2;font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums}
+.motion-axis-tuning{margin:0 0 7px;border-bottom:1px solid var(--stroke)}
+.motion-axis-tuning summary{padding:7px 2px;color:var(--muted);font-size:10px;cursor:pointer;user-select:none}
+.motion-axis-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:2px 0 10px}
+.motion-axis-fields label{display:grid;gap:4px;min-width:0;color:var(--muted);font-size:10px}
+.motion-axis-fields input[type=number],.motion-axis-fields select{width:100%;min-width:0;padding:7px;border:1px solid var(--stroke);border-radius:7px;background:var(--bg);color:var(--ink);font:inherit}
+.motion-axis-fields input[type=range]{width:100%;accent-color:var(--accent)}
+.motion-axis-fields output{color:var(--accent);font-variant-numeric:tabular-nums}
+.motion-axis-fields .motion-axis-invert{display:flex;align-items:center;gap:7px;align-self:end;padding:7px 0}
+.motion-axis-fields .motion-axis-invert input{accent-color:var(--accent)}
 #sus.motion-custom-filter{filter:var(--motion-custom-filter,none);transform:var(--motion-custom-transform,none);transform-origin:50% 30%;will-change:filter,transform}
 
 @media(prefers-reduced-motion:reduce){.motion-lab{transition:none}}
@@ -483,8 +492,11 @@ body {
     <div class="motion-lab-section-title">Configurare independentă</div>
     <p class="motion-lab-note">Activează orice combinație. Mai multe axe pot controla simultan aceeași proprietate; contribuțiile lor se combină.</p>
     <div class="motion-axis-row"><label><input id="motionAxisAlpha" type="checkbox" checked><strong>Alpha</strong></label><select id="motionMapAlpha" aria-label="Mapare Alpha"></select><output id="motionAxisValueAlpha">Aștept senzorul…</output></div>
+    <details class="motion-axis-tuning"><summary>Parametri Alpha</summary><div class="motion-axis-fields"><label>Min (°)<input id="motionMinAlpha" type="number" step="1" value="0"></label><label>Max (°)<input id="motionMaxAlpha" type="number" step="1" value="360"></label><label>Offset (°)<input id="motionOffsetAlpha" type="number" step="1" value="0"></label><label>Intensitate <output id="motionAxisIntensityValueAlpha">100%</output><input id="motionAxisIntensityAlpha" type="range" min="0" max="200" step="1" value="100"></label><label>Curba<select id="motionCurveAlpha"><option value="linear">Liniară</option><option value="ease-in">Ease-in</option><option value="ease-out">Ease-out</option><option value="smooth">Smooth</option></select></label><label class="motion-axis-invert"><input id="motionInvertAlpha" type="checkbox"> Inversează</label></div></details>
     <div class="motion-axis-row"><label><input id="motionAxisBeta" type="checkbox" checked><strong>Beta</strong></label><select id="motionMapBeta" aria-label="Mapare Beta"></select><output id="motionAxisValueBeta">Aștept senzorul…</output></div>
+    <details class="motion-axis-tuning"><summary>Parametri Beta</summary><div class="motion-axis-fields"><label>Min (°)<input id="motionMinBeta" type="number" step="1" value="-180"></label><label>Max (°)<input id="motionMaxBeta" type="number" step="1" value="180"></label><label>Offset (°)<input id="motionOffsetBeta" type="number" step="1" value="0"></label><label>Intensitate <output id="motionAxisIntensityValueBeta">100%</output><input id="motionAxisIntensityBeta" type="range" min="0" max="200" step="1" value="100"></label><label>Curba<select id="motionCurveBeta"><option value="linear">Liniară</option><option value="ease-in">Ease-in</option><option value="ease-out">Ease-out</option><option value="smooth">Smooth</option></select></label><label class="motion-axis-invert"><input id="motionInvertBeta" type="checkbox"> Inversează</label></div></details>
     <div class="motion-axis-row"><label><input id="motionAxisGamma" type="checkbox" checked><strong>Gamma</strong></label><select id="motionMapGamma" aria-label="Mapare Gamma"></select><output id="motionAxisValueGamma">Aștept senzorul…</output></div>
+    <details class="motion-axis-tuning"><summary>Parametri Gamma</summary><div class="motion-axis-fields"><label>Min (°)<input id="motionMinGamma" type="number" step="1" value="-90"></label><label>Max (°)<input id="motionMaxGamma" type="number" step="1" value="90"></label><label>Offset (°)<input id="motionOffsetGamma" type="number" step="1" value="0"></label><label>Intensitate <output id="motionAxisIntensityValueGamma">100%</output><input id="motionAxisIntensityGamma" type="range" min="0" max="200" step="1" value="100"></label><label>Curba<select id="motionCurveGamma"><option value="linear">Liniară</option><option value="ease-in">Ease-in</option><option value="ease-out">Ease-out</option><option value="smooth">Smooth</option></select></label><label class="motion-axis-invert"><input id="motionInvertGamma" type="checkbox"> Inversează</label></div></details>
     <div class="motion-lab-note">Parametri disponibili: Hue, Saturation, Lightness, Contrast, Brightness, Exposure, Gamma, Opacity, Grayscale, Sepia, Invert, Blur, Rotation și Scale. Efectele sunt neutre când contribuția lor este zero.</div>
   </section>
   <label class="motion-lab-slider"><span><span>Intensitate</span><output id="motionIntensityValue">100%</output></span><input id="motionIntensity" type="range" min="0" max="200" step="1" value="100" aria-label="Intensitatea schimbării culorilor, până la 200 la sută"></label>
@@ -493,12 +505,21 @@ body {
   <div class="motion-wheel-legend"><span><i style="background:#ff9d37"></i><b id="motionLegendA">Alpha</b></span><span><i style="background:#20d7b7"></i><b id="motionLegendB">Beta</b></span><span><i style="background:#4b9cff"></i><b id="motionLegendG">Gamma</b></span></div>
   <div class="motion-lab-section-title">Mapare și intervale</div>
   <div id="motionMapList" class="motion-map-list">
-    <div class="motion-map-row"><div class="motion-map-top"><strong>Alpha → Hue</strong><output id="motionValueA">Aștept senzorul…</output></div><div class="motion-map-range"><span>0°</span><span>360°</span></div><div class="motion-map-track"><i id="motionTrackA"></i></div></div>
+    <div class="motion-map-row"><div class="motion-map-top"><strong id="motionLabelA">Alpha → Hue</strong><output id="motionValueA">Aștept senzorul…</output></div><div class="motion-map-range"><span id="motionRangeA0">0°</span><span id="motionRangeA1">360°</span></div><div class="motion-map-track"><i id="motionTrackA"></i></div></div>
     <div class="motion-map-row"><div class="motion-map-top"><strong id="motionLabelB">Beta → Hue</strong><output id="motionValueB">Aștept senzorul…</output></div><div class="motion-map-range"><span id="motionRangeB0">−180°</span><span id="motionRangeB1">+180°</span></div><div class="motion-map-track"><i id="motionTrackB"></i></div></div>
     <div class="motion-map-row"><div class="motion-map-top"><strong id="motionLabelG">Gamma → Hue</strong><output id="motionValueG">Aștept senzorul…</output></div><div class="motion-map-range"><span id="motionRangeG0">−90°</span><span id="motionRangeG1">+90°</span></div><div class="motion-map-track"><i id="motionTrackG"></i></div></div>
   </div>
   <p class="motion-lab-note">Intervalele arată domeniul senzorului și domeniul cromatic folosit. Intensitatea amplifică deplasarea față de valoarea neutră; peste 100%, efectul poate depăși amplitudinea standard.</p>
 </aside>
+<svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;overflow:hidden">
+  <filter id="motionGammaFilter">
+    <feComponentTransfer>
+      <feFuncR id="motionGammaR" type="gamma" amplitude="1" exponent="1" offset="0"/>
+      <feFuncG id="motionGammaG" type="gamma" amplitude="1" exponent="1" offset="0"/>
+      <feFuncB id="motionGammaB" type="gamma" amplitude="1" exponent="1" offset="0"/>
+    </feComponentTransfer>
+  </filter>
+</svg>
 <main id="sus">
 <section class="container hero"><h1>Calculează-ți propriul<br><em>Life Path</em> <svg class="path-logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 38 24 11l10 14 7-10 18 23M18 20l6 5 5-6M33 53c-12-5-15-11-8-16 5-4 14-4 15-10M45 55c-8-7-10-11-5-16 3-3 5-5 5-8" stroke="currentColor" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/></svg></h1><div class="datastamp hidden"><span class="chip">6.532.338 de nașteri</span><span class="chip">România, 1995–2025</span><span class="chip">Sursa: INS via Marius Comper</span></div></section>
 <section id="calculator" class="container"><div class="card calculator"><div class="cardhead"><div><h2>Data nașterii</h2></div></div><form id="birthform" autocomplete="off" novalidate><div class="date-selector"><div class="field"><label for="year" class="date-year">Anul</label><select id="year" required aria-describedby="error"></select></div><div class="field"><label for="month" class="date-month">Luna</label><select id="month" required aria-describedby="error"></select></div><div class="field day-field"><label for="dayButton" class="date-day">Ziua</label><button id="dayButton" class="date-button" type="button" aria-expanded="true" aria-controls="dayMenu"><span id="dayButtonLabel">Alege ziua</span><span aria-hidden="true">⌄</span></button><input id="day" type="hidden" value=""></div></div><div id="dayMenu" class="day-menu"><div class="day-menu-heading"><span id="calendarMonthYear"></span></div><div class="calendar-week" aria-hidden="true"><span>Lu</span><span>Ma</span><span>Mi</span><span>Jo</span><span>Vi</span><span>Sâ</span><span>Du</span></div><div id="calendarDays" class="calendar-days" role="group" aria-label="Zile disponibile"></div></div><div class="calculate-row" id="calculateRow" hidden><button class="btn journey-button" type="submit" id="calculate" disabled><svg class="path-logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 38 24 11l10 14 7-10 18 23M18 20l6 5 5-6M33 53c-12-5-15-11-8-16 5-4 14-4 15-10M45 55c-8-7-10-11-5-16 3-3 5-5 5-8" stroke="currentColor" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Calculează</span></button></div><p class="error" role="alert" id="error">Alege o dată de naștere validă.</p></form><div class="result" id="result" aria-live="polite"><div class="resultgrid"><div class="numbermedallion"><small>Numărul tău</small><div class="bignumber" id="big"></div><div class="alias" id="alias"></div></div><div class="resultdesc"><div class="resulttitle" id="resultdate"></div><h3 id="interpretTitle"></h3><p id="interpret"></p><div class="pathsteps" id="steps"></div><div class="micro" id="subline"></div><p id="exactBirthNote" class="exact-birth-note" hidden></p></div></div><div id="masterPanel" class="masterpanel hidden"></div><hr class="separator"><div class="two"><div class="method"><div class="smalltitle">Metoda directă · Master Numbers păstrate</div><div id="directTrail" class="sig"></div><div class="note" id="primaryNote"></div></div><div class="method"><div class="smalltitle">Componentele tale · <span class="date-day">zi</span> + <span class="date-month">lună</span> / <span class="date-year">an</span></div><div id="signature" class="sig"></div><div class="note" id="signatureNote"></div></div></div><details class="method more-methods"><summary>Alte trasee de calcul</summary><div class="notice" id="methodNotice"></div><div class="note" id="integerTrail"></div><div class="note" id="rawTrail"></div></details><div class="insight" id="birthInsight"></div><div class="personal-stats" id="personalStats"></div><div class="actions"><button type="button" class="btn secondary" id="share">Copiază rezultatul</button><button type="button" class="btn secondary" id="reset">Altă dată</button><button type="button" class="btn" id="showStats" aria-expanded="false" aria-controls="detailsStats">Explorează statisticile</button></div><textarea class="copy-fallback hidden" id="copyFallback" readonly aria-label="Rezultat pentru copiere manuală"></textarea></div></div></section>
@@ -987,6 +1008,7 @@ for(const el of document.querySelectorAll('.chartlegend>span'))help(el,el.textCo
 $('export').onclick=()=>{let content='data,nascuti_vii\n'+rows.map(r=>`${r.y}-${String(r.m).padStart(2,'0')}-${String(r.d).padStart(2,'0')},${r.n}`).join('\n');let blob=new Blob([content],{type:'text/csv;charset=utf-8'});let url=URL.createObjectURL(blob);let a=document.createElement('a');a.href=url;a.download='ins_nascuti_vii_1995_2025.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 if(!dataValid){$('birthform').querySelector('[type=submit]').disabled=true;$('error').textContent='Datele statistice nu au trecut verificarea de integritate. Calculatorul este momentan indisponibil.';$('error').style.display='block';console.error('Integritatea setului INS a eșuat');}
 </script>
+<script src="motion-mapping.js"></script>
 <script>
 (() => {
   'use strict';
@@ -999,11 +1021,10 @@ if(!dataValid){$('birthform').querySelector('[type=submit]').disabled=true;$('er
   const hslToggle = document.getElementById('motionHslMode');
   const customToggle = document.getElementById('motionCustomMode');
   const customSettings = document.getElementById('motionCustomSettings');
-  const wrap = v => ((v % 360) + 360) % 360;
-  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
-  const shortest = d => ((d + 540) % 360) - 180;
+  const MotionMapping = window.MotionMapping;
+  const {wrap,clamp,shortest} = MotionMapping;
   const baseHue = 38;
-  const axes = ['alpha','beta','gamma'];
+  const axes = MotionMapping.axes;
   const labels = {alpha:'Alpha',beta:'Beta',gamma:'Gamma'};
   const properties = [
     ['none','Niciun efect'],['hue','Hue'],['saturation','Saturation'],['lightness','Lightness'],
@@ -1014,19 +1035,23 @@ if(!dataValid){$('birthform').querySelector('[type=submit]').disabled=true;$('er
   const defaults = {alpha:'hue',beta:'saturation',gamma:'lightness'};
   const config = {
     enabled:{alpha:true,beta:true,gamma:true},
-    mapping:{...defaults}
+    mapping:{...defaults},
+    settings:MotionMapping.defaultSettings()
   };
-  let intensity = 1, hslMode = false, customMode = false;
+  let intensity = 1, legacyIntensity = 1, customIntensity = 1, hslMode = false, customMode = false;
   try {
-    const savedIntensity = Number(localStorage.getItem('life-path-color-intensity'));
-    if (Number.isFinite(savedIntensity) && savedIntensity >= 0 && savedIntensity <= 200) intensity = savedIntensity/100;
+    const stored = MotionMapping.loadIntensities(key=>localStorage.getItem(key));
+    legacyIntensity = stored.legacy/100;
+    customIntensity = stored.custom/100;
     hslMode = localStorage.getItem('life-path-hsl-mode') === 'true';
     customMode = localStorage.getItem('life-path-custom-mode') === 'true';
+    intensity = customMode ? customIntensity : legacyIntensity;
     const saved = JSON.parse(localStorage.getItem('life-path-motion-config') || 'null');
     if (saved && saved.enabled && saved.mapping) for (const axis of axes) {
       if (typeof saved.enabled[axis] === 'boolean') config.enabled[axis] = saved.enabled[axis];
       if (properties.some(p=>p[0]===saved.mapping[axis])) config.mapping[axis] = saved.mapping[axis];
     }
+    if(saved && saved.settings)config.settings=MotionMapping.sanitizeSettings(saved.settings);
   } catch {}
   if (hslToggle) hslToggle.checked = hslMode;
   if (customToggle) customToggle.checked = customMode;
@@ -1046,69 +1071,67 @@ if(!dataValid){$('birthform').querySelector('[type=submit]').disabled=true;$('er
       localStorage.setItem('life-path-motion-config',JSON.stringify(config));
       localStorage.setItem('life-path-custom-mode',String(customMode));
       localStorage.setItem('life-path-hsl-mode',String(hslMode));
+      localStorage.setItem('life-path-legacy-intensity',String(Math.round(legacyIntensity*100)));
+      localStorage.setItem('life-path-custom-intensity',String(Math.round(customIntensity*100)));
     }catch{}
   }
   function setIntensity(value){
     intensity=clamp(Number(value),0,200)/100;
+    if(customMode)customIntensity=intensity;else legacyIntensity=intensity;
     if(output)output.value=Math.round(intensity*100)+'%';
     if(slider)slider.setAttribute('aria-valuetext',Math.round(intensity*100)+' la sută');
-    try{localStorage.setItem('life-path-color-intensity',String(Math.round(intensity*100)))}catch{}
+    try{
+      localStorage.setItem(customMode?'life-path-custom-intensity':'life-path-legacy-intensity',String(Math.round(intensity*100)));
+    }catch{}
     paint();
   }
   function renderConfig(){
     for(const axis of axes){
-      const checkbox=el('motionAxis'+labels[axis]);
-      const select=el('motionMap'+labels[axis]);
-      if(checkbox)checkbox.checked=config.enabled[axis];
+      const name=labels[axis],enabled=config.enabled[axis],settings=config.settings[axis];
+      const checkbox=el('motionAxis'+name);
+      const select=el('motionMap'+name);
+      if(checkbox)checkbox.checked=enabled;
       if(select){
         if(!select.options.length)for(const [value,label] of properties){
           const option=document.createElement('option');option.value=value;option.textContent=label;select.append(option);
         }
         select.value=config.mapping[axis];
-        select.disabled=!config.enabled[axis];
+        select.disabled=!enabled;
       }
+      for(const [suffix,key] of [['Min','min'],['Max','max'],['Offset','offset'],['AxisIntensity','intensity'],['Invert','invert'],['Curve','curve']]){
+        const control=el('motion'+suffix+name);
+        if(!control)continue;
+        control.value=String(settings[key]);
+        if(control.type==='checkbox')control.checked=Boolean(settings[key]);
+        control.disabled=!enabled;
+      }
+      const intensityOutput=el('motionAxisIntensityValue'+name);
+      if(intensityOutput)intensityOutput.value=Math.round(settings.intensity)+'%';
     }
     if(customSettings)customSettings.hidden=!customMode;
     if(hslToggle)hslToggle.disabled=customMode;
   }
-  function contribution(axis){
-    const v=latest[axis];
-    if(axis==='alpha')return shortest(v-alphaNeutral)/180;
-    if(axis==='beta')return clamp(v/180,-1,1);
-    return clamp(v/90,-1,1);
-  }
-  const alphaNeutral=180;
   function customPaint(){
-    const totals={};let hue=baseHue,saturation=50,lightness=50;
-    for(const axis of axes){
-      if(!config.enabled[axis])continue;
-      const prop=config.mapping[axis];if(prop==='none')continue;
-      const n=contribution(axis)*intensity;
-      if(prop==='hue'){
-        const angle=axis==='alpha'?latest.alpha:(n*180);
-        totals.hue=(totals.hue||0)+(axis==='alpha'?shortest(angle-baseHue):n*180);
-      }else if(prop==='saturation')saturation+=n*25;
-      else if(prop==='lightness')lightness+=n*25;
-      else totals[prop]=(totals[prop]||0)+n;
-      const out=el('motionAxisValue'+labels[axis]);
-      if(out)out.value=latest[axis].toFixed(1)+'° → '+properties.find(p=>p[0]===prop)[1];
-    }
-    hue=wrap(baseHue+(totals.hue||0));
-    saturation=clamp(saturation,0,100);lightness=clamp(lightness,0,100);
+    const totals=MotionMapping.compose(axes,latest,config,intensity);
+    let hue=wrap(baseHue+(totals.hue||0));
+    let saturation=clamp(50+(totals.saturation||0)*25,0,100);
+    let lightness=clamp(50+(totals.lightness||0)*25,0,100);
     const filters=[];
     const contrast=clamp(1+(totals.contrast||0)*0.8,0,3);
     const brightness=clamp(1+(totals.brightness||0)*0.65+(totals.exposure||0)*0.65,0,3);
     const gamma=clamp(1+(totals.gamma||0)*0.7,0.2,2.5);
     const opacity=clamp(1+(totals.opacity||0)*0.5,0,1.5);
-    const gray=clamp(Math.abs(totals.grayscale||0),0,1);
-    const sepia=clamp(Math.abs(totals.sepia||0),0,1);
-    const invert=clamp(Math.abs(totals.invert||0),0,1);
-    const blur=clamp(Math.abs(totals.blur||0)*6,0,18);
+    const gray=clamp(totals.grayscale||0,0,1);
+    const sepia=clamp(totals.sepia||0,0,1);
+    const invert=clamp(totals.invert||0,0,1);
+    const blur=clamp(totals.blur||0,0,1)*18;
+    for(const id of ['motionGammaR','motionGammaG','motionGammaB']){
+      const channel=el(id);if(channel)channel.setAttribute('exponent',gamma.toFixed(3));
+    }
     const scale=clamp(1+(totals.scale||0)*0.3,0.5,1.5);
     const rotation=clamp((totals.rotation||0)*45,-180,180);
-    if(Math.abs((totals.saturation||0))>0.001)filters.push('saturate('+clamp(1+(totals.saturation||0)*0.8,0,3).toFixed(3)+')');
     filters.push('contrast('+contrast.toFixed(3)+')','brightness('+brightness.toFixed(3)+')');
-    if(Math.abs(gamma-1)>0.001)filters.push('contrast('+gamma.toFixed(3)+')');
+    if(Math.abs(gamma-1)>0.001)filters.push('url(#motionGammaFilter)');
     if(gray>0)filters.push('grayscale('+gray.toFixed(3)+')');
     if(sepia>0)filters.push('sepia('+sepia.toFixed(3)+')');
     if(invert>0)filters.push('invert('+invert.toFixed(3)+')');
@@ -1127,22 +1150,30 @@ if(!dataValid){$('birthform').querySelector('[type=submit]').disabled=true;$('er
     root.style.setProperty('--motion-l',lightness.toFixed(1)+'%');
     const center=el('motionWheelCenter');
     if(center)center.style.background='hsl('+hue.toFixed(1)+' '+saturation.toFixed(1)+'% '+lightness.toFixed(1)+'%)';
-    setText('motionLegendA','Alpha · '+labels[config.mapping.alpha]);
-    setText('motionLegendB','Beta · '+labels[config.mapping.beta]);
-    setText('motionLegendG','Gamma · '+labels[config.mapping.gamma]);
+    const mappedName=axis=>properties.find(p=>p[0]===config.mapping[axis])?.[1]||'Niciun efect';
+    setText('motionLegendA','Alpha · '+mappedName('alpha'));
+    setText('motionLegendB','Beta · '+mappedName('beta'));
+    setText('motionLegendG','Gamma · '+mappedName('gamma'));
     for(const axis of axes){
       const id=axis==='alpha'?'A':axis==='beta'?'B':'G';
       const angle=axis==='alpha'?latest.alpha:axis==='beta'?latest.beta+180:latest.gamma+90;
+      const active=config.enabled[axis],mapped=properties.find(p=>p[0]===config.mapping[axis])?.[1]||'Niciun efect';
+      const axisOutput=el('motionAxisValue'+labels[axis]);
+      if(axisOutput)axisOutput.value=latest[axis].toFixed(1)+'° → '+(active?mapped:'dezactivat');
+      const cfg=config.settings[axis],progress=MotionMapping.axisPosition(axis,latest[axis],cfg);
+      const shown=value=>(Math.round((value-cfg.offset)*10)/10)+'°';
+      const marker=el('motionMarker'+id);if(marker)marker.style.display='';
       placeMarker('motionMarker'+id,angle);
-      setTrack('motionTrack'+id,wrap(angle)/360*100);
-      setText('motionValue'+id,latest[axis].toFixed(1)+'° → '+(config.enabled[axis]?properties.find(p=>p[0]===config.mapping[axis])[1]:'dezactivat'));
+      setTrack('motionTrack'+id,progress*100);
+      setText('motionRange'+id+'0',shown(cfg.min));setText('motionRange'+id+'1',shown(cfg.max));
+      setText('motionValue'+id,latest[axis].toFixed(1)+'° → '+(active?mapped:'dezactivat'));
+      setText('motionLabel'+id,labels[axis]+' → '+(active?mapped.toLowerCase():'oprit'));
     }
-    setText('motionLabelB','Beta → '+(config.enabled.beta?properties.find(p=>p[0]===config.mapping.beta)[1]:'oprit'));
-    setText('motionLabelG','Gamma → '+(config.enabled.gamma?properties.find(p=>p[0]===config.mapping.gamma)[1]:'oprit'));
     if(lab)lab.dataset.mapping='custom';
     setText('motionIntensityValue',Math.round(intensity*100)+'%');
   }
   let latest=null,smoothed=null,raf=0;
+  const orientationState={absolute:false};
   function legacyPaint(){
     if(!latest)return;
     const alpha=wrap(latest.alpha),betaHue=wrap(latest.beta+180),gammaHue=wrap(latest.gamma+90);
@@ -1166,6 +1197,7 @@ if(!dataValid){$('birthform').querySelector('[type=submit]').disabled=true;$('er
     if(ma)ma.style.background='hsl('+hue.toFixed(1)+' '+saturation.toFixed(1)+'% '+lightness.toFixed(1)+'%)';
     if(mb)mb.style.display=hslMode?'none':'';if(mg)mg.style.display=hslMode?'none':'';
     setText('motionLegendA',hslMode?'Hue · unghi':'Alpha');setText('motionLegendB',hslMode?'Saturație · rază':'Beta');setText('motionLegendG',hslMode?'Lightness · luminozitate':'Gamma');
+    setText('motionLabelA','Alpha → Hue');setText('motionRangeA0','0°');setText('motionRangeA1','360°');
     setText('motionValueA',latest.alpha.toFixed(1)+'° → Hue '+hue.toFixed(1)+'°');setTrack('motionTrackA',alpha/360*100);
     if(hslMode){
       setText('motionLabelB','Beta → Saturation');setText('motionLabelG','Gamma → Lightness');
@@ -1198,6 +1230,30 @@ if(!dataValid){$('birthform').querySelector('[type=submit]').disabled=true;$('er
   }
   function setCustomMode(){
     customMode=Boolean(customToggle&&customToggle.checked);
+    intensity=customMode?customIntensity:legacyIntensity;
+    if(slider)slider.value=String(Math.round(intensity*100));
+    if(output)output.value=Math.round(intensity*100)+'%';
+    if(slider)slider.setAttribute('aria-valuetext',Math.round(intensity*100)+' la sută');
+    renderConfig();persist();paint();
+  }
+  function syncAxisSettings(axis){
+    const name=labels[axis],field=suffix=>el('motion'+suffix+name);
+    const edits={};
+    for(const [suffix,key] of [['Min','min'],['Max','max'],['Offset','offset']]){
+      const control=field(suffix);if(control)edits[key]=control.value;
+    }
+    const axisIntensity=field('AxisIntensity'),invert=field('Invert'),curve=field('Curve');
+    if(axisIntensity)edits.intensity=axisIntensity.value;
+    if(invert)edits.invert=invert.checked;
+    if(curve)edits.curve=curve.value;
+    const result=MotionMapping.updateAxisSettings(config.settings[axis],edits);
+    if(!result.valid){
+      renderConfig();
+      setText('motionAxisValue'+name,'Interval invalid: Max trebuie să fie mai mare decât Min');
+      return;
+    }
+    config.settings[axis]=result.settings;
+    config.settings=MotionMapping.sanitizeSettings(config.settings);
     renderConfig();persist();paint();
   }
   function openLab(){if(!lab)return;lab.classList.add('open');lab.setAttribute('aria-hidden','false')}
@@ -1207,28 +1263,32 @@ if(!dataValid){$('birthform').querySelector('[type=submit]').disabled=true;$('er
   if(hslToggle)hslToggle.addEventListener('change',setMode);
   if(customToggle)customToggle.addEventListener('change',setCustomMode);
   for(const axis of axes){
-    const checkbox=el('motionAxis'+labels[axis]),select=el('motionMap'+labels[axis]);
+    const name=labels[axis],checkbox=el('motionAxis'+name),select=el('motionMap'+name);
     if(checkbox)checkbox.addEventListener('change',()=>{config.enabled[axis]=checkbox.checked;renderConfig();persist();paint()});
     if(select)select.addEventListener('change',()=>{config.mapping[axis]=select.value;persist();paint()});
+    for(const suffix of ['Min','Max','Offset','AxisIntensity','Invert','Curve']){
+      const control=el('motion'+suffix+name);
+      if(control)control.addEventListener(control.type==='range'?'input':'change',()=>syncAxisSettings(axis));
+    }
   }
   renderConfig();
   window.addEventListener('keydown',event=>{if(event.key==='Escape')closeLab()});
   let touchStart=null;
   document.addEventListener('touchstart',event=>{
     if(!event.touches||event.touches.length!==1){touchStart=null;return}
-    const t=event.touches[0];touchStart={x:t.clientX,y:t.clientY,fromPanel:Boolean(lab&&lab.contains(event.target))};
+    const t=event.touches[0],target=event.target;
+    touchStart={x:t.clientX,y:t.clientY,fromPanel:Boolean(lab&&lab.contains(target)),interactive:Boolean(target&&target.closest&&target.closest('input,select,textarea,summary'))};
   },{passive:true});
   document.addEventListener('touchend',event=>{
     if(!touchStart||!event.changedTouches||!event.changedTouches.length)return;
-    const t=event.changedTouches[0],dx=t.clientX-touchStart.x,dy=t.clientY-touchStart.y;
-    if(!touchStart.fromPanel&&touchStart.x>window.innerWidth*.72&&dx<-85&&Math.abs(dy)<65)openLab();
-    else if(touchStart.fromPanel&&dx>90&&Math.abs(dy)<65)closeLab();
+    const t=event.changedTouches[0],action=MotionMapping.swipeAction(touchStart,{x:t.clientX,y:t.clientY},window.innerWidth);
+    if(action==='open')openLab();else if(action==='close')closeLab();
     touchStart=null;
   },{passive:true});
 
   if(!('DeviceOrientationEvent' in window)){setText('motionValueA','Senzor indisponibil');return}
   function onOrientation(event){
-    if(event.alpha==null||event.beta==null||event.gamma==null)return;
+    if(!MotionMapping.acceptOrientation(orientationState,event.type,event))return;
     const raw={alpha:wrap(event.alpha),beta:event.beta,gamma:event.gamma};
     if(!smoothed){smoothed={...raw};latest={...raw}}
     else{
